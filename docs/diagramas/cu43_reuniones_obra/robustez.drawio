@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cu43-robustez" name="CU43 Robustez">
+    <mxGraphModel dx="1240" dy="900" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1260" pageHeight="920" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a1" value="Jefe de Obra / Supervisor" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;fillColor=none;fontSize=14;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="30" y="380" width="110" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="Bandeja de reuniones" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="160" width="150" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Formulario de reunion" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="380" width="150" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="Detalle de minuta" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="600" width="150" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="Consulta de reuniones" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;fillColor=#fef3c7;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="620" y="190" width="160" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Gestion de reuniones" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;fillColor=#fef3c7;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="620" y="500" width="160" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Reunion de obra" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="960" y="130" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Obra" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="960" y="310" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Usuario" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="960" y="490" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Bitacora" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="960" y="670" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="Filtrar reuniones" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="Registrar / editar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="Ver minuta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="listarReuniones(filtros)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b1" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" value="obtenerReunion(id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b3" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" value="registrarReunion(datos)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b2" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" value="actualizarReunion(id, datos)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b2" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" value="cambiarEstado(id, estado)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b3" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l9" value="listar_reuniones()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l10" value="obtener_reunion_por_id()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l11" value="obtener_obra_con_empresa()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1" target="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l12" value="obtener_obra_con_empresa()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l13" value="generar_codigo_reunion()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l14" value="crear_reunion()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l15" value="actualizar_reunion()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l16" value="cambiar_estado_reunion()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l17" value="obtener_reunion_por_id()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l18" value="validar_usuario_cierre()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l19" value="registrar_bitacora()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

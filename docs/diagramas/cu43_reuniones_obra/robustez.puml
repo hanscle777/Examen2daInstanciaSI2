@@ -1,0 +1,37 @@
+@startuml
+title CU43 - Gestionar reuniones y minutas de obra (robustez)
+left to right direction
+skinparam shadowing false
+skinparam linetype ortho
+skinparam backgroundColor white
+skinparam actorStyle stickman
+actor "Jefe de Obra / Supervisor" as a1
+boundary "Bandeja de reuniones" as b1
+boundary "Formulario de reunion" as b2
+boundary "Detalle de minuta" as b3
+control "Consulta de reuniones" as c1
+control "Gestion de reuniones" as c2
+entity "Reunion de obra" as e1
+entity "Obra" as e2
+entity "Usuario" as e3
+entity "Bitacora" as e4
+a1 -- b1 : Filtrar reuniones
+a1 -- b2 : Registrar / editar
+a1 -- b3 : Ver minuta
+b1 -- c1 : listarReuniones(filtros)
+b3 -- c1 : obtenerReunion(id)
+b2 -- c2 : registrarReunion(datos)
+b2 -- c2 : actualizarReunion(id, datos)
+b3 -- c2 : cambiarEstado(id, estado)
+c1 -- e1 : listar_reuniones()
+c1 -- e1 : obtener_reunion_por_id()
+c1 -- e2 : obtener_obra_con_empresa()
+c2 -- e2 : obtener_obra_con_empresa()
+c2 -- e1 : generar_codigo_reunion()
+c2 -- e1 : crear_reunion()
+c2 -- e1 : actualizar_reunion()
+c2 -- e1 : cambiar_estado_reunion()
+c2 -- e1 : obtener_reunion_por_id()
+c2 -- e3 : validar_usuario_cierre()
+c2 -- e4 : registrar_bitacora()
+@enduml

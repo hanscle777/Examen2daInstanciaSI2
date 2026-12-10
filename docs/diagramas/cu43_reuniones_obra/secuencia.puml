@@ -1,0 +1,49 @@
+@startuml
+title CU43 - Secuencia (reuniones de obra)
+skinparam shadowing false
+autonumber
+actor "Jefe de Obra / Supervisor" as a1
+boundary "Bandeja de reuniones" as b1
+boundary "Formulario de reunion" as b2
+boundary "Detalle de minuta" as b3
+control "Consulta de reuniones" as c1
+control "Gestion de reuniones" as c2
+entity "Reunion de obra" as e1
+entity "Obra" as e2
+entity "Usuario" as e3
+entity "Bitacora" as e4
+== Listar y filtrar reuniones ==
+a1 -> b1 : filtrarReuniones(filtros)
+b1 -> c1 : listarReuniones(filtros)
+c1 -> e2 : obtener_obra_con_empresa(id_obra)
+c1 -> e1 : listar_reuniones(filtros)
+c1 --> b1
+== Ver minuta ==
+a1 -> b3 : verDetalle(id)
+b3 -> c1 : obtenerReunion(id)
+c1 -> e1 : obtener_reunion_por_id(id, empresa)
+c1 --> b3
+== Registrar reunion ==
+a1 -> b2 : registrarReunion(datos)
+b2 -> c2 : registrarReunion(datos)
+c2 -> e2 : obtener_obra_con_empresa(id_obra)
+c2 -> e1 : generar_codigo_reunion(id_obra)
+c2 -> e1 : crear_reunion(...)
+c2 -> e4 : registrar_bitacora(...)
+c2 --> b2
+== Editar minuta ==
+a1 -> b2 : editarMinuta(reunion)
+b2 -> c2 : actualizarReunion(id, datos)
+c2 -> e1 : obtener_reunion_por_id(id, empresa)
+c2 -> e1 : actualizar_reunion(...)
+c2 -> e4 : registrar_bitacora(...)
+c2 --> b2
+== Cambiar estado ==
+a1 -> b3 : cambiarEstado(estado)
+b3 -> c2 : cambiarEstadoReunion(id, estado, acuerdos)
+c2 -> e1 : obtener_reunion_por_id(id, empresa)
+c2 -> e3 : validar_usuario_cierre()
+c2 -> e1 : cambiar_estado_reunion(...)
+c2 -> e4 : registrar_bitacora(...)
+c2 --> b3
+@enduml

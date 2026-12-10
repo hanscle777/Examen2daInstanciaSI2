@@ -7,6 +7,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { ProyectoDetalleComponent } from './proyecto-detalle';
 import { ProyectosService, Proyecto, PersonalObra, ApiResponseSimple } from '../../../services/proyectos';
 import { AuthService } from '../../../services/auth';
+import { ContextoOperativo } from '../../../services/contexto-operativo';
 
 describe('Personal en el detalle del proyecto', () => {
   const jhon: PersonalObra = {
@@ -15,7 +16,12 @@ describe('Personal en el detalle del proyecto', () => {
   };
   let component: ProyectoDetalleComponent;
   let proyectos: { listarPersonal: ReturnType<typeof vi.fn>; candidatosPersonal: ReturnType<typeof vi.fn>; asignarPersonal: ReturnType<typeof vi.fn>; actualizarEstadoProyecto: ReturnType<typeof vi.fn> };
-  let auth: { obtenerUsuario: ReturnType<typeof vi.fn>; hasPermission: ReturnType<typeof vi.fn> };
+  let auth: {
+    obtenerUsuario: ReturnType<typeof vi.fn>;
+    obtenerIdEmpresaActiva: ReturnType<typeof vi.fn>;
+    obtenerEmpresaActiva: ReturnType<typeof vi.fn>;
+    hasPermission: ReturnType<typeof vi.fn>;
+  };
 
   beforeEach(() => {
     proyectos = {
@@ -24,10 +30,25 @@ describe('Personal en el detalle del proyecto', () => {
       asignarPersonal: vi.fn(() => of({ success: true, message: 'Personal asignado correctamente.' })),
       actualizarEstadoProyecto: vi.fn(() => of({ success: true, message: 'Estado actualizado' }))
     };
-    auth = { obtenerUsuario: vi.fn(() => ({ nombre_rol: 'ADMINISTRADOR_EMPRESA' })), hasPermission: vi.fn(() => true) };
+    auth = {
+      obtenerUsuario: vi.fn(() => ({ nombre_rol: 'ADMINISTRADOR_EMPRESA' })),
+      obtenerIdEmpresaActiva: vi.fn(() => 7),
+      obtenerEmpresaActiva: vi.fn(() => ({ id_empresa: 7 })),
+      hasPermission: vi.fn(() => true),
+    };
     TestBed.configureTestingModule({ providers: [
       { provide: ProyectosService, useValue: proyectos },
       { provide: AuthService, useValue: auth },
+      {
+        provide: ContextoOperativo,
+        useValue: {
+          obra: null,
+          operativo$: of(null),
+          proteger: vi.fn(),
+          protegerEscritura: vi.fn(),
+          seleccionar: vi.fn(),
+        },
+      },
       { provide: ActivatedRoute, useValue: {} },
       { provide: Router, useValue: { navigate: vi.fn() } },
       { provide: HttpClient, useValue: {} },

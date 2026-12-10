@@ -63,6 +63,7 @@ export const NAVIGATION: NavSection[] = [
       { id: 'ordenes', label: 'Órdenes de trabajo', route: '/ordenes-trabajo', icon: settings, permissions: ['Visualizar_obras'] },
       { id: 'incidencias', label: 'Incidencias', route: '/incidencias', icon: alert, permissions: ['Visualizar_incidencias'] },
       { id: 'consultas-tecnicas', label: 'Consultas técnicas', route: '/consultas-tecnicas', icon: chat, permissions: ['Visualizar_consultas_tecnicas'] },
+      { id: 'reuniones-obra', label: 'Reuniones de obra', route: '/reuniones-obra', icon: calendar, permissions: ['Visualizar_obras'] },
     ],
   },
   {
@@ -81,6 +82,7 @@ export const NAVIGATION: NavSection[] = [
     icon: people,
     items: [
       { id: 'comercializacion', label: 'Comercialización', route: '/comercializacion', icon: stock, permissions: ['Visualizar_clientes', 'Registrar_obras'] },
+      { id: 'planes-pago', label: 'Planes de cuotas y cobros', route: '/planes-pago', icon: cost },
       { id: 'posventa', label: 'Garantías y posventa', route: '/posventa', icon: shield },
       { id: 'crm', label: 'Clientes', route: '/crm', icon: people, permissions: ['Visualizar_clientes'] },
       { id: 'asistente-comercial', label: 'Asistente comercial', route: '/asistente-comercial', icon: chat },

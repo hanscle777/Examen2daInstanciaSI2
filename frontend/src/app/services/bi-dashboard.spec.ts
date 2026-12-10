@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { BiDashboard } from './bi-dashboard';
+import { BiDashboardService } from './bi-dashboard';
 
 describe('BiDashboard', () => {
-  let service: BiDashboard;
+  let service: BiDashboardService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(BiDashboard);
+    service = TestBed.inject(BiDashboardService);
   });
 
   it('should be created', () => {

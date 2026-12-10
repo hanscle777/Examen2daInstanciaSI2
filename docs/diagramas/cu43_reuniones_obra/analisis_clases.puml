@@ -1,0 +1,83 @@
+@startuml
+title CU43 - Clases de analisis (reuniones de obra)
+left to right direction
+skinparam classAttributeIconSize 0
+hide empty members
+class "Jefe de Obra / Supervisor" as a1 <<actor>> {
+}
+class "BandejaReuniones" as k1 <<boundary>> {
+  +filtrar(filtros)
+  +verDetalle(id)
+}
+class "FormularioReunion" as k2 <<boundary>> {
+  -id_obra
+  -titulo
+  -tipo_reunion
+  --
+  +nuevaReunion()
+  +editar(reunion)
+  +guardar(datos)
+}
+class "DetalleMinuta" as k3 <<boundary>> {
+  +verAcuerdos()
+  +cambiarEstado(estado)
+}
+class "ReunionConsultaControl" as k4 <<control>> {
+  +listarReuniones(token, filtros)
+  +obtenerReunion(id, token)
+}
+class "ReunionGestionControl" as k5 <<control>> {
+  +registrarReunion(datos, token)
+  +actualizarReunion(id, datos, token)
+  +cambiarEstadoReunion(id, estado, token)
+}
+class "ReunionObra" as k6 <<entity>> {
+  -id_reunion: int
+  -codigo: String
+  -titulo: String
+  -tipo_reunion: String
+  -fecha_reunion: Date
+  -hora_inicio: String
+  -participantes: String
+  -agenda: String
+  -acuerdos: String
+  -estado: String
+  -fecha_cierre: DateTime
+  --
+  +esEditable(): boolean
+  +permiteTransicion(estado): boolean
+}
+class "Obra" as k7 <<entity>> {
+  -id_obra: int
+  -codigo: String
+  -nombre: String
+  -estado_obra: String
+  -id_empresa: int
+}
+class "Usuario" as k8 <<entity>> {
+  -id_usuario: int
+  -username: String
+  -nombre_completo: String
+  -id_empresa: int
+}
+class "Bitacora" as k9 <<entity>> {
+  -id_bitacora: int
+  -modulo: String
+  -accion: String
+  -descripcion: String
+  -ip: String
+  -estado: String
+}
+a1 -- k1 : interactua
+k1 -- k4 : solicita
+k2 -- k5 : solicita
+k3 -- k4 : consulta
+k3 -- k5 : gestiona
+k4 -- k6 : utiliza
+k4 -- k7 : valida
+k5 -- k6 : crea/actualiza
+k5 -- k7 : valida
+k5 -- k8 : resuelve
+k5 -- k9 : audita
+k6 -- k7 : pertenece
+@enduml

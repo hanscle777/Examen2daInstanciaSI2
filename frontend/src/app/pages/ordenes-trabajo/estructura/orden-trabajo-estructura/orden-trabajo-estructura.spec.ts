@@ -1,17 +1,17 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { OrdenTrabajoEstructura } from './orden-trabajo-estructura';
+import { OrdenTrabajoEstructuraComponent } from './orden-trabajo-estructura';
 
 describe('OrdenTrabajoEstructura', () => {
-  let component: OrdenTrabajoEstructura;
-  let fixture: ComponentFixture<OrdenTrabajoEstructura>;
+  let component: OrdenTrabajoEstructuraComponent;
+  let fixture: ComponentFixture<OrdenTrabajoEstructuraComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [OrdenTrabajoEstructura],
+      imports: [OrdenTrabajoEstructuraComponent],
     }).compileComponents();
 
-    fixture = TestBed.createComponent(OrdenTrabajoEstructura);
+    fixture = TestBed.createComponent(OrdenTrabajoEstructuraComponent);
     component = fixture.componentInstance;
     await fixture.whenStable();
   });

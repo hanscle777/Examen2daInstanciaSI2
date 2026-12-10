@@ -1,0 +1,84 @@
+tipo,id,origen,destino,etiqueta,detalle,grado
+robustez,l1,a1,b1,Consultar cartera,,CONFIRMADO
+robustez,l2,a1,b2,Crear plan,,CONFIRMADO
+robustez,l3,a1,b3,Ver / cobrar / anular,,CONFIRMADO
+robustez,l4,a2,b1,Consultar mis planes,,CONFIRMADO
+robustez,l5,a2,b3,Ver mi cronograma,,CONFIRMADO
+robustez,l6,b1,c1,listarPlanes(filtros),,CONFIRMADO
+robustez,l7,b1,c1,obtenerResumen(filtros),,CONFIRMADO
+robustez,l8,b3,c1,obtenerPlan(id),,CONFIRMADO
+robustez,l9,b2,c2,crearPlan(datos),,CONFIRMADO
+robustez,l10,b3,c2,registrarCobro(...),,CONFIRMADO
+robustez,l11,b3,c2,"anularPlan(id, motivo)",,CONFIRMADO
+robustez,l12,c1,e1,listar_planes(),,CONFIRMADO
+robustez,l13,c1,e1,obtener_plan_por_id(),,CONFIRMADO
+robustez,l14,c1,e4,obtener_id_cliente_por_usuario_empresa(),,CONFIRMADO
+robustez,l15,c2,e3,obtener_unidad_con_empresa(),,CONFIRMADO
+robustez,l16,c2,e4,obtener_cliente_con_empresa(),,CONFIRMADO
+robustez,l17,c2,e1,existe_plan_activo_unidad(),,CONFIRMADO
+robustez,l18,c2,e1,generar_codigo_plan(),,CONFIRMADO
+robustez,l19,c2,e1,crear_plan_con_cuotas(),,CONFIRMADO
+robustez,l20,c2,e2,generar_cronograma_cuotas(),,CONFIRMADO
+robustez,l21,c2,e2,registrar_cobro_cuota_transaccional(),,CONFIRMADO
+robustez,l22,c2,e1,anular_plan_transaccional(),,CONFIRMADO
+robustez,l23,c2,e5,validar_usuario_cobro(),,CONFIRMADO
+robustez,l24,c2,e6,registrar_bitacora(),,CONFIRMADO
+clases,r0,a1,k1,interactua,,CONFIRMADO
+clases,r0b,a2,k3,consulta,,CONFIRMADO
+clases,r1,k1,k4,solicita,,CONFIRMADO
+clases,r2,k2,k5,solicita,,CONFIRMADO
+clases,r3,k3,k4,consulta,,CONFIRMADO
+clases,r4,k3,k5,gestiona,,CONFIRMADO
+clases,r5,k4,k6,utiliza,,CONFIRMADO
+clases,r6,k4,k9,resuelve,,CONFIRMADO
+clases,r7,k5,k6,crea,,CONFIRMADO
+clases,r8,k5,k7,genera,,CONFIRMADO
+clases,r9,k5,k8,valida,,CONFIRMADO
+clases,r10,k5,k9,valida,,CONFIRMADO
+clases,r11,k5,k10,resuelve,,CONFIRMADO
+clases,r12,k5,k11,audita,,CONFIRMADO
+clases,r13,k6,k7,1 .. 1..*,,CONFIRMADO
+clases,r14,k6,k8,0..* .. 1,,CONFIRMADO
+secuencia,1,a1,b1,cargarCatalogos(),call,CONFIRMADO
+secuencia,2,b1,c1,obtenerCatalogos(),call,CONFIRMADO
+secuencia,3,a1,b1,verResumen(filtros),call,CONFIRMADO
+secuencia,4,b1,c1,obtenerResumen(filtros),call,CONFIRMADO
+secuencia,5,c1,e1,listar_planes(filtros),call,CONFIRMADO
+secuencia,6,c1,b1,,ret,CONFIRMADO
+secuencia,7,a1,b1,filtrarPlanes(filtros),call,CONFIRMADO
+secuencia,8,b1,c1,listarPlanes(filtros),call,CONFIRMADO
+secuencia,9,c1,e4,obtener_id_cliente_por_usuario_empresa(),call,CONFIRMADO
+secuencia,10,c1,e1,listar_planes(filtros),call,CONFIRMADO
+secuencia,11,c1,b1,,ret,CONFIRMADO
+secuencia,12,a2,b1,misPlanes(),call,CONFIRMADO
+secuencia,13,b1,c1,listarPlanes(),call,CONFIRMADO
+secuencia,14,c1,e4,obtener_id_cliente_por_usuario_empresa(),call,CONFIRMADO
+secuencia,15,c1,e1,listar_planes(id_cliente),call,CONFIRMADO
+secuencia,16,c1,b1,,ret,CONFIRMADO
+secuencia,17,a1,b3,verCronograma(plan),call,CONFIRMADO
+secuencia,18,b3,c1,obtenerPlan(id),call,CONFIRMADO
+secuencia,19,c1,e1,"obtener_plan_por_id(id, empresa)",call,CONFIRMADO
+secuencia,20,c1,e2,cargar_cuotas(),call,CONFIRMADO
+secuencia,21,c1,b3,,ret,CONFIRMADO
+secuencia,22,a1,b2,crearPlan(datos),call,CONFIRMADO
+secuencia,23,b2,c2,crearPlan(datos),call,CONFIRMADO
+secuencia,24,c2,e3,obtener_unidad_con_empresa(id_unidad),call,CONFIRMADO
+secuencia,25,c2,e4,obtener_cliente_con_empresa(id_cliente),call,CONFIRMADO
+secuencia,26,c2,e1,existe_plan_activo_unidad(id_unidad),call,CONFIRMADO
+secuencia,27,c2,e1,generar_codigo_plan(id_unidad),call,CONFIRMADO
+secuencia,28,c2,e2,generar_cronograma_cuotas(...),call,CONFIRMADO
+secuencia,29,c2,e1,crear_plan_con_cuotas(...),call,CONFIRMADO
+secuencia,30,c2,e6,registrar_bitacora(...),call,CONFIRMADO
+secuencia,31,c2,b2,,ret,CONFIRMADO
+secuencia,32,a1,b3,abrirCobro(cuota),call,CONFIRMADO
+secuencia,33,b3,c2,"registrarCobro(idPlan, idCuota, datos)",call,CONFIRMADO
+secuencia,34,c2,e1,registrar_cobro_cuota_transaccional(...),call,CONFIRMADO
+secuencia,35,c2,e2,actualizar monto y estado de cuota,call,CONFIRMADO
+secuencia,36,c2,e6,registrar_bitacora(...),call,CONFIRMADO
+secuencia,37,c2,b3,,ret,CONFIRMADO
+secuencia,38,a1,b3,anularPlan(plan),call,CONFIRMADO
+secuencia,39,b3,c2,"anularPlan(idPlan, motivo)",call,CONFIRMADO
+secuencia,40,c2,e1,anular_plan_transaccional(...),call,CONFIRMADO
+secuencia,41,c2,e2,anular cuotas del plan,call,CONFIRMADO
+secuencia,42,c2,e6,registrar_bitacora(...),call,CONFIRMADO
+secuencia,43,c2,b3,,ret,CONFIRMADO

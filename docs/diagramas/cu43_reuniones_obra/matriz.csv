@@ -1,0 +1,61 @@
+tipo,id,origen,destino,etiqueta,detalle,grado
+robustez,l1,a1,b1,Filtrar reuniones,,CONFIRMADO
+robustez,l2,a1,b2,Registrar / editar,,CONFIRMADO
+robustez,l3,a1,b3,Ver minuta,,CONFIRMADO
+robustez,l4,b1,c1,listarReuniones(filtros),,CONFIRMADO
+robustez,l5,b3,c1,obtenerReunion(id),,CONFIRMADO
+robustez,l6,b2,c2,registrarReunion(datos),,CONFIRMADO
+robustez,l7,b2,c2,"actualizarReunion(id, datos)",,CONFIRMADO
+robustez,l8,b3,c2,"cambiarEstado(id, estado)",,CONFIRMADO
+robustez,l9,c1,e1,listar_reuniones(),,CONFIRMADO
+robustez,l10,c1,e1,obtener_reunion_por_id(),,CONFIRMADO
+robustez,l11,c1,e2,obtener_obra_con_empresa(),,CONFIRMADO
+robustez,l12,c2,e2,obtener_obra_con_empresa(),,CONFIRMADO
+robustez,l13,c2,e1,generar_codigo_reunion(),,CONFIRMADO
+robustez,l14,c2,e1,crear_reunion(),,CONFIRMADO
+robustez,l15,c2,e1,actualizar_reunion(),,CONFIRMADO
+robustez,l16,c2,e1,cambiar_estado_reunion(),,CONFIRMADO
+robustez,l17,c2,e1,obtener_reunion_por_id(),,CONFIRMADO
+robustez,l18,c2,e3,validar_usuario_cierre(),,CONFIRMADO
+robustez,l19,c2,e4,registrar_bitacora(),,CONFIRMADO
+clases,r0,a1,k1,interactua,,CONFIRMADO
+clases,r1,k1,k4,solicita,,CONFIRMADO
+clases,r2,k2,k5,solicita,,CONFIRMADO
+clases,r3,k3,k4,consulta,,CONFIRMADO
+clases,r4,k3,k5,gestiona,,CONFIRMADO
+clases,r5,k4,k6,utiliza,,CONFIRMADO
+clases,r6,k4,k7,valida,,CONFIRMADO
+clases,r7,k5,k6,crea/actualiza,,CONFIRMADO
+clases,r8,k5,k7,valida,,CONFIRMADO
+clases,r9,k5,k8,resuelve,,CONFIRMADO
+clases,r10,k5,k9,audita,,CONFIRMADO
+clases,r11,k6,k7,pertenece,0..*  1,CONFIRMADO
+secuencia,1,a1,b1,filtrarReuniones(filtros),call,CONFIRMADO
+secuencia,2,b1,c1,listarReuniones(filtros),call,CONFIRMADO
+secuencia,3,c1,e2,obtener_obra_con_empresa(id_obra),call,CONFIRMADO
+secuencia,4,c1,e1,listar_reuniones(filtros),call,CONFIRMADO
+secuencia,5,c1,b1,,ret,CONFIRMADO
+secuencia,6,a1,b3,verDetalle(id),call,CONFIRMADO
+secuencia,7,b3,c1,obtenerReunion(id),call,CONFIRMADO
+secuencia,8,c1,e1,"obtener_reunion_por_id(id, empresa)",call,CONFIRMADO
+secuencia,9,c1,b3,,ret,CONFIRMADO
+secuencia,10,a1,b2,registrarReunion(datos),call,CONFIRMADO
+secuencia,11,b2,c2,registrarReunion(datos),call,CONFIRMADO
+secuencia,12,c2,e2,obtener_obra_con_empresa(id_obra),call,CONFIRMADO
+secuencia,13,c2,e1,generar_codigo_reunion(id_obra),call,CONFIRMADO
+secuencia,14,c2,e1,crear_reunion(...),call,CONFIRMADO
+secuencia,15,c2,e4,registrar_bitacora(...),call,CONFIRMADO
+secuencia,16,c2,b2,,ret,CONFIRMADO
+secuencia,17,a1,b2,editarMinuta(reunion),call,CONFIRMADO
+secuencia,18,b2,c2,"actualizarReunion(id, datos)",call,CONFIRMADO
+secuencia,19,c2,e1,"obtener_reunion_por_id(id, empresa)",call,CONFIRMADO
+secuencia,20,c2,e1,actualizar_reunion(...),call,CONFIRMADO
+secuencia,21,c2,e4,registrar_bitacora(...),call,CONFIRMADO
+secuencia,22,c2,b2,,ret,CONFIRMADO
+secuencia,23,a1,b3,cambiarEstado(estado),call,CONFIRMADO
+secuencia,24,b3,c2,"cambiarEstadoReunion(id, estado, acuerdos)",call,CONFIRMADO
+secuencia,25,c2,e1,"obtener_reunion_por_id(id, empresa)",call,CONFIRMADO
+secuencia,26,c2,e3,validar_usuario_cierre(),call,CONFIRMADO
+secuencia,27,c2,e1,cambiar_estado_reunion(...),call,CONFIRMADO
+secuencia,28,c2,e4,registrar_bitacora(...),call,CONFIRMADO
+secuencia,29,c2,b3,,ret,CONFIRMADO

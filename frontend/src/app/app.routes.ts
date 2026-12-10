@@ -85,6 +85,18 @@ export const routes: Routes = [
                 data: { permissions: ['Visualizar_consultas_tecnicas'] }
             },
             {
+                path: 'proyectos/:id/reuniones',
+                loadComponent: () => import('./pages/reuniones-obra/reuniones-obra').then(module => module.ReunionesObraComponent),
+                canActivate: [roleGuard],
+                data: { permissions: ['Visualizar_obras'] }
+            },
+            {
+                path: 'reuniones-obra',
+                loadComponent: () => import('./pages/reuniones-obra/reuniones-obra').then(module => module.ReunionesObraComponent),
+                canActivate: [roleGuard],
+                data: { permissions: ['Visualizar_obras'] }
+            },
+            {
                 path: 'materiales',
                 loadComponent: () => import('./pages/materiales/materiales').then(module => module.MaterialesComponent),
                 canActivate: [roleGuard],
@@ -99,6 +111,10 @@ export const routes: Routes = [
             {
                 path: 'posventa',
                 loadComponent: () => import('./pages/posventa/posventa').then(module => module.PosventaComponent)
+            },
+            {
+                path: 'planes-pago',
+                loadComponent: () => import('./pages/planes-pago/planes-pago').then(module => module.PlanesPagoComponent)
             },
             {
                 path: 'crm',

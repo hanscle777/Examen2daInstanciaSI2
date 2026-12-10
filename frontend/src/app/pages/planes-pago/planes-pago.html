@@ -1,0 +1,364 @@
+<main class="planes-page">
+  <header class="page-head">
+    <div>
+      <span class="eyebrow">Comercial y clientes</span>
+      <h1>{{ esCliente ? 'Mi estado de cuenta y cuotas' : 'Planes de cuotas y cobros de unidades' }}</h1>
+      <p>
+        {{
+          esCliente
+            ? 'Consulta detallada de tus planes de financiamiento, cronograma de vencimientos, pagos registrados y saldos.'
+            : 'Financiamiento por unidad inmobiliaria, generación exacta de cuotas, registro transaccional de cobros y seguimiento de mora.'
+        }}
+      </p>
+    </div>
+    <nav class="tabs" aria-label="Secciones de planes de cuotas">
+      <button type="button" [class.active]="tab() === 'planes'" (click)="tab.set('planes')">
+        {{ esCliente ? 'Mis planes' : 'Cartera y cronogramas' }}
+      </button>
+      <button *ngIf="esGestion" type="button" [class.active]="tab() === 'nuevo'" (click)="tab.set('nuevo')">
+        Nuevo plan de cuotas
+      </button>
+    </nav>
+  </header>
+
+  <div *ngIf="error()" role="alert" class="alert alert-error">{{ error() }}</div>
+  <div *ngIf="mensaje()" role="status" class="alert alert-ok">{{ mensaje() }}</div>
+
+  <!-- RESUMEN EJECUTIVO DE CARTERA SEPARADO POR MONEDA -->
+  <section *ngIf="resumen() as res" class="kpi-section" aria-label="Resumen financiero de cartera">
+    <div class="kpi-strip">
+      <div class="kpi-card">
+        <span class="kpi-label">Planes activos</span>
+        <strong class="kpi-value tabular-nums">{{ res.planes_activos }}</strong>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">Planes completados</span>
+        <strong class="kpi-value tabular-nums">{{ res.planes_completados }}</strong>
+      </div>
+      <div class="kpi-card" [class.kpi-danger]="res.planes_con_mora > 0">
+        <span class="kpi-label">Planes con cuotas en mora</span>
+        <strong class="kpi-value tabular-nums">{{ res.planes_con_mora }}</strong>
+      </div>
+    </div>
+
+    <div *ngIf="res.por_moneda.length" class="currency-grid">
+      <article *ngFor="let m of res.por_moneda" class="currency-card">
+        <div class="currency-head">
+          <span class="currency-badge">{{ m.moneda }}</span>
+          <span class="muted">{{ m.cantidad_planes }} {{ m.cantidad_planes === 1 ? 'plan vigente' : 'planes vigentes' }}</span>
+        </div>
+        <div class="currency-metrics">
+          <div>
+            <span>Total financiado</span>
+            <strong class="tabular-nums">{{ m.moneda }} {{ m.total_financiado | number:'1.2-2' }}</strong>
+          </div>
+          <div>
+            <span>Cobrado en cuotas</span>
+            <strong class="tabular-nums ok-text">{{ m.moneda }} {{ m.total_cobrado_cuotas | number:'1.2-2' }}</strong>
+          </div>
+          <div>
+            <span>Saldo por cobrar</span>
+            <strong class="tabular-nums">{{ m.moneda }} {{ m.saldo_por_cobrar | number:'1.2-2' }}</strong>
+          </div>
+          <div>
+            <span>Monto en mora ({{ m.cuotas_vencidas }} cuotas)</span>
+            <strong class="tabular-nums" [class.danger-text]="m.monto_en_mora > 0">
+              {{ m.moneda }} {{ m.monto_en_mora | number:'1.2-2' }}
+            </strong>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FORMULARIO NUEVO PLAN DE CUOTAS (SOLO GESTIÓN) -->
+  <section *ngIf="tab() === 'nuevo' && esGestion" class="card">
+    <div class="card-head">
+      <h2>Crear nuevo plan de financiamiento por unidad</h2>
+      <button type="button" class="btn-secondary" (click)="tab.set('planes')">Volver a cartera</button>
+    </div>
+
+    <form (ngSubmit)="crearPlan()" class="form-grid">
+      <label>
+        Unidad inmobiliaria *
+        <select *ngIf="unidadesCatalogo().length; else inputUnidadId" name="pUnidad" required [(ngModel)]="nuevoPlan.id_unidad" (change)="alSeleccionarUnidad()">
+          <option [ngValue]="null">Seleccione unidad</option>
+          <option *ngFor="let u of unidadesCatalogo()" [ngValue]="u.id_unidad">
+            {{ u.codigo }} · {{ u.nombre_obra }} ({{ u.estado_comercial }})
+          </option>
+        </select>
+        <ng-template #inputUnidadId>
+          <input type="number" min="1" required name="pUnidadId" [(ngModel)]="nuevoPlan.id_unidad" placeholder="ID de unidad">
+        </ng-template>
+      </label>
+
+      <label>
+        Cliente comprador (CRM) *
+        <select name="pCliente" required [(ngModel)]="nuevoPlan.id_cliente" [disabled]="!clientesCatalogo().length">
+          <option [ngValue]="null">
+            {{ clientesCatalogo().length ? 'Seleccione cliente' : 'No hay clientes activos vinculados' }}
+          </option>
+          <option *ngFor="let c of clientesCatalogo()" [ngValue]="c.id_cliente">
+            {{ c.nombre_completo }} ({{ c.ci || ('ID #' + c.id_cliente) }})
+          </option>
+        </select>
+      </label>
+
+      <label>
+        Moneda *
+        <select name="pMoneda" required [(ngModel)]="nuevoPlan.moneda">
+          <option *ngFor="let m of monedas()" [value]="m">{{ m }}</option>
+        </select>
+      </label>
+
+      <label>
+        Código de contrato / plan (opcional)
+        <input type="text" maxlength="40" name="pCodigo" [(ngModel)]="nuevoPlan.codigo" placeholder="Autogenerado si se deja vacío">
+      </label>
+
+      <label>
+        Monto total pactado *
+        <input type="number" min="0.01" step="0.01" required name="pTotal" [(ngModel)]="nuevoPlan.monto_total">
+      </label>
+
+      <label>
+        Cuota inicial / Anticipo
+        <input type="number" min="0" step="0.01" name="pInicial" [(ngModel)]="nuevoPlan.cuota_inicial">
+      </label>
+
+      <label>
+        Número de cuotas (1–360) *
+        <input type="number" min="1" max="360" step="1" required name="pCuotas" [(ngModel)]="nuevoPlan.numero_cuotas">
+      </label>
+
+      <label>
+        Frecuencia de pago *
+        <select name="pFrecuencia" required [(ngModel)]="nuevoPlan.frecuencia">
+          <option *ngFor="let f of frecuencias()" [value]="f">{{ f }}</option>
+        </select>
+      </label>
+
+      <label>
+        Primer vencimiento *
+        <input type="date" required name="pInicio" [(ngModel)]="nuevoPlan.fecha_inicio">
+      </label>
+
+      <div class="preview-box">
+        <span>Saldo a financiar:</span>
+        <strong class="tabular-nums">{{ nuevoPlan.moneda }} {{ montoFinanciadoPreview | number:'1.2-2' }}</strong>
+        <span class="muted">
+          · Cuota base estimada: {{ nuevoPlan.moneda }} {{ cuotaEstimadaPreview | number:'1.2-2' }}
+        </span>
+      </div>
+
+      <label class="full">
+        Observaciones / Condiciones comerciales
+        <textarea rows="2" name="pObs" [(ngModel)]="nuevoPlan.observaciones" placeholder="Detalle acuerdos contractuales, cuenta recaudadora o condiciones"></textarea>
+      </label>
+
+      <div class="full actions-row">
+        <button type="button" class="btn-secondary" (click)="tab.set('planes')">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="guardando() || montoFinanciadoPreview <= 0">
+          {{ guardando() ? 'Generando cronograma...' : 'Crear plan y generar cuotas' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- LISTADO DE PLANES Y CRONOGRAMA DETALLADO -->
+  <section *ngIf="tab() === 'planes'" class="grid-layout">
+    <article class="card">
+      <div class="card-head">
+        <h2>{{ esCliente ? 'Planes asociados a tus unidades' : 'Planes de pago registrados' }}</h2>
+        <div class="filters">
+          <select [(ngModel)]="filtroEstado" (change)="filtrar()" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option *ngFor="let e of estadosPlan()" [value]="e">{{ e }}</option>
+          </select>
+
+          <select [(ngModel)]="filtroMoneda" (change)="filtrar()" aria-label="Filtrar por moneda">
+            <option value="">Todas las monedas</option>
+            <option *ngFor="let m of monedas()" [value]="m">{{ m }}</option>
+          </select>
+
+          <label class="checkbox-inline">
+            <input type="checkbox" [(ngModel)]="filtroSoloMora" (change)="filtrar()">
+            Solo con mora
+          </label>
+        </div>
+      </div>
+
+      <app-empty-state
+        *ngIf="!cargando() && !planes().length"
+        titulo="Sin planes de cuotas registrados"
+        descripcion="No existen planes de financiamiento para los filtros actuales.">
+      </app-empty-state>
+
+      <div *ngIf="planes().length" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Unidad / Obra</th>
+              <th *ngIf="!esCliente">Cliente</th>
+              <th>Financiado</th>
+              <th>Cobrado</th>
+              <th>Saldo</th>
+              <th>Avance</th>
+              <th>Estado</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of planes()">
+              <td class="tabular-nums"><strong>{{ p.codigo || ('#' + p.id_plan_pago) }}</strong></td>
+              <td>
+                <div>{{ p.unidad_codigo || ('Unidad #' + p.id_unidad) }}</div>
+                <small class="muted">{{ p.obra_nombre }}</small>
+              </td>
+              <td *ngIf="!esCliente">{{ p.cliente_nombre }}</td>
+              <td class="tabular-nums">{{ p.moneda }} {{ p.monto_financiado | number:'1.2-2' }}</td>
+              <td class="tabular-nums ok-text">{{ p.moneda }} {{ p.total_cobrado_cuotas | number:'1.2-2' }}</td>
+              <td class="tabular-nums">
+                {{ p.moneda }} {{ p.saldo_pendiente | number:'1.2-2' }}
+                <div *ngIf="p.tiene_mora" class="mora-chip">Mora: {{ p.moneda }} {{ p.monto_en_mora | number:'1.2-2' }}</div>
+              </td>
+              <td>
+                <div class="progress-cell">
+                  <div class="progress-track">
+                    <div class="progress-fill" [style.width.%]="p.porcentaje_cobro_cuotas"></div>
+                  </div>
+                  <span class="tabular-nums">{{ p.cuotas_pagadas }}/{{ p.numero_cuotas }} ({{ p.porcentaje_cobro_cuotas }}%)</span>
+                </div>
+              </td>
+              <td><app-status-badge [estado]="p.estado"></app-status-badge></td>
+              <td>
+                <button type="button" class="btn-secondary" (click)="verCronograma(p)">Ver cuotas</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- CRONOGRAMA DETALLADO DEL PLAN SELECCIONADO -->
+    <article *ngIf="seleccionado() as sel" class="card detail-card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">Plan {{ sel.codigo || ('#' + sel.id_plan_pago) }} · {{ sel.frecuencia }}</span>
+          <h3>{{ sel.unidad_codigo || ('Unidad #' + sel.id_unidad) }} — {{ sel.cliente_nombre }}</h3>
+          <p class="muted">
+            Total pactado: <strong>{{ sel.moneda }} {{ sel.monto_total | number:'1.2-2' }}</strong> ·
+            Cuota inicial: <strong>{{ sel.moneda }} {{ sel.cuota_inicial | number:'1.2-2' }}</strong> ·
+            Financiado: <strong>{{ sel.moneda }} {{ sel.monto_financiado | number:'1.2-2' }}</strong> ·
+            Saldo pendiente: <strong>{{ sel.moneda }} {{ sel.saldo_pendiente | number:'1.2-2' }}</strong>
+          </p>
+        </div>
+        <div class="head-actions">
+          <app-status-badge [estado]="sel.estado"></app-status-badge>
+          <button
+            *ngIf="esGestion && sel.estado === 'ACTIVO' && sel.total_cobrado_cuotas === 0"
+            type="button"
+            class="btn-danger"
+            (click)="mostrarAnulacion.set(!mostrarAnulacion())">
+            Anular plan
+          </button>
+        </div>
+      </div>
+
+      <div *ngIf="sel.motivo_anulacion" class="alert alert-error">
+        Motivo de anulación: {{ sel.motivo_anulacion }}
+      </div>
+
+      <!-- CAJA DE ANULACIÓN -->
+      <div *ngIf="mostrarAnulacion() && esGestion" class="sub-panel danger-panel">
+        <h4>Confirmar anulación del plan (sin cobros registrados)</h4>
+        <div class="form-grid">
+          <label class="full">
+            Motivo de anulación *
+            <input type="text" [(ngModel)]="motivoAnulacion" name="motAnul" placeholder="Explique el motivo comercial o administrativo de la anulación">
+          </label>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="btn-secondary" (click)="mostrarAnulacion.set(false)">Cancelar</button>
+          <button type="button" class="btn-danger" [disabled]="guardando()" (click)="confirmarAnulacion()">
+            Confirmar anulación
+          </button>
+        </div>
+      </div>
+
+      <!-- CAJA DE REGISTRO DE COBRO -->
+      <div *ngIf="cuotaSeleccionada() as cuota" class="sub-panel">
+        <h4>Registrar cobro · Cuota #{{ cuota.numero_cuota }} (Saldo disponible: {{ sel.moneda }} {{ cuota.saldo_cuota | number:'1.2-2' }})</h4>
+        <form (ngSubmit)="confirmarCobro()" class="form-grid">
+          <label>
+            Monto a abonar ({{ sel.moneda }}) *
+            <input type="number" min="0.01" [max]="cuota.saldo_cuota" step="0.01" required name="cMonto" [(ngModel)]="cobroForm.monto_abono">
+          </label>
+          <label>
+            Método de pago *
+            <select name="cMetodo" required [(ngModel)]="cobroForm.metodo_pago">
+              <option *ngFor="let mp of metodosPago()" [value]="mp">{{ mp }}</option>
+            </select>
+          </label>
+          <label>
+            N.º comprobante / Referencia
+            <input type="text" maxlength="120" name="cRef" [(ngModel)]="cobroForm.referencia_pago" placeholder="Ej. TRF-982341 o recibo">
+          </label>
+          <label class="full">
+            Observación del cobro
+            <input type="text" maxlength="500" name="cObs" [(ngModel)]="cobroForm.observacion_pago" placeholder="Opcional">
+          </label>
+          <div class="full actions-row">
+            <button type="button" class="btn-secondary" (click)="cuotaSeleccionada.set(null)">Cancelar</button>
+            <button type="submit" class="btn-primary" [disabled]="guardando()">
+              {{ guardando() ? 'Registrando...' : 'Confirmar cobro' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TABLA DE CUOTAS -->
+      <div class="table-wrap" *ngIf="sel.cuotas?.length">
+        <table>
+          <thead>
+            <tr>
+              <th>Cuota</th>
+              <th>Vencimiento</th>
+              <th>Programado</th>
+              <th>Abonado</th>
+              <th>Saldo</th>
+              <th>Estado</th>
+              <th>Último pago / Referencia</th>
+              <th *ngIf="esGestion">Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let c of sel.cuotas" [class.row-mora]="c.en_mora">
+              <td class="tabular-nums">#{{ c.numero_cuota }}</td>
+              <td class="tabular-nums">{{ c.fecha_vencimiento }}</td>
+              <td class="tabular-nums">{{ sel.moneda }} {{ c.monto_programado | number:'1.2-2' }}</td>
+              <td class="tabular-nums ok-text">{{ sel.moneda }} {{ c.monto_pagado | number:'1.2-2' }}</td>
+              <td class="tabular-nums"><strong>{{ sel.moneda }} {{ c.saldo_cuota | number:'1.2-2' }}</strong></td>
+              <td><app-status-badge [estado]="c.estado_efectivo"></app-status-badge></td>
+              <td>
+                <span *ngIf="c.metodo_pago">{{ c.metodo_pago }}</span>
+                <span *ngIf="c.referencia_pago" class="muted"> · {{ c.referencia_pago }}</span>
+                <span *ngIf="!c.metodo_pago" class="muted">—</span>
+              </td>
+              <td *ngIf="esGestion">
+                <button
+                  *ngIf="sel.estado === 'ACTIVO' && c.saldo_cuota > 0"
+                  type="button"
+                  class="btn-primary"
+                  (click)="abrirCobro(c)">
+                  Registrar cobro
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</main>

@@ -23,6 +23,7 @@ export class StatusBadgeComponent {
     const e = (this.estado || '').toUpperCase();
     switch (e) {
       case 'ACTIVO':
+      case 'PAGADA':
       case 'EN_PROCESO':
       case 'EJECUCION':
       case 'DISPONIBLE':
@@ -33,11 +34,13 @@ export class StatusBadgeComponent {
 
       case 'PLANIFICACION':
       case 'PENDIENTE':
+      case 'PARCIAL':
       case 'EN_ESPERA':
       case 'ABIERTA':
         return 'bg-amber-50 text-amber-800 border-amber-300 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-800';
 
       case 'ASIGNADA':
+      case 'PROGRAMADA':
         return 'bg-indigo-50 text-indigo-800 border-indigo-300 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800';
 
       case 'RESUELTA':
@@ -65,6 +68,10 @@ export class StatusBadgeComponent {
 
       case 'INACTIVO':
       case 'CANCELADO':
+      case 'CANCELADA':
+      case 'ANULADO':
+      case 'ANULADA':
+      case 'VENCIDA':
       case 'RECHAZADA':
       case 'BLOQUEADO':
       case 'ELIMINADO':
@@ -83,6 +90,7 @@ export class StatusBadgeComponent {
     const e = (this.estado || '').toUpperCase();
     switch (e) {
       case 'ACTIVO':
+      case 'PAGADA':
       case 'EN_PROCESO':
       case 'EJECUCION':
       case 'DISPONIBLE':
@@ -93,11 +101,13 @@ export class StatusBadgeComponent {
 
       case 'PLANIFICACION':
       case 'PENDIENTE':
+      case 'PARCIAL':
       case 'EN_ESPERA':
       case 'ABIERTA':
         return 'bg-amber-500';
 
       case 'ASIGNADA':
+      case 'PROGRAMADA':
         return 'bg-indigo-500';
 
       case 'RESUELTA':
@@ -125,6 +135,10 @@ export class StatusBadgeComponent {
 
       case 'INACTIVO':
       case 'CANCELADO':
+      case 'CANCELADA':
+      case 'ANULADO':
+      case 'ANULADA':
+      case 'VENCIDA':
       case 'RECHAZADA':
       case 'BLOQUEADO':
       case 'ELIMINADO':

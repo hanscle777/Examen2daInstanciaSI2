@@ -1,0 +1,68 @@
+@startuml
+title CU44 - Secuencia (planes de cuotas y cobros)
+skinparam shadowing false
+autonumber
+actor "Administrador / Jefe de Obra" as a1
+actor "Cliente (consulta propia)" as a2
+boundary "Panel de planes y cartera" as b1
+boundary "Formulario de plan" as b2
+boundary "Cronograma de cuotas" as b3
+control "Consulta de planes" as c1
+control "Gestion de planes" as c2
+entity "Plan de pago" as e1
+entity "Cuota" as e2
+entity "Unidad inmobiliaria" as e3
+entity "Cliente CRM" as e4
+entity "Usuario" as e5
+entity "Bitacora" as e6
+== Catalogos y resumen de cartera ==
+a1 -> b1 : cargarCatalogos()
+b1 -> c1 : obtenerCatalogos()
+a1 -> b1 : verResumen(filtros)
+b1 -> c1 : obtenerResumen(filtros)
+c1 -> e1 : listar_planes(filtros)
+c1 --> b1
+== Listar y filtrar planes ==
+a1 -> b1 : filtrarPlanes(filtros)
+b1 -> c1 : listarPlanes(filtros)
+c1 -> e4 : obtener_id_cliente_por_usuario_empresa()
+c1 -> e1 : listar_planes(filtros)
+c1 --> b1
+== Cliente consulta sus planes ==
+a2 -> b1 : misPlanes()
+b1 -> c1 : listarPlanes()
+c1 -> e4 : obtener_id_cliente_por_usuario_empresa()
+c1 -> e1 : listar_planes(id_cliente)
+c1 --> b1
+== Ver cronograma de cuotas ==
+a1 -> b3 : verCronograma(plan)
+b3 -> c1 : obtenerPlan(id)
+c1 -> e1 : obtener_plan_por_id(id, empresa)
+c1 -> e2 : cargar_cuotas()
+c1 --> b3
+== Crear plan de cuotas ==
+a1 -> b2 : crearPlan(datos)
+b2 -> c2 : crearPlan(datos)
+c2 -> e3 : obtener_unidad_con_empresa(id_unidad)
+c2 -> e4 : obtener_cliente_con_empresa(id_cliente)
+c2 -> e1 : existe_plan_activo_unidad(id_unidad)
+c2 -> e1 : generar_codigo_plan(id_unidad)
+c2 -> e2 : generar_cronograma_cuotas(...)
+c2 -> e1 : crear_plan_con_cuotas(...)
+c2 -> e6 : registrar_bitacora(...)
+c2 --> b2
+== Registrar cobro ==
+a1 -> b3 : abrirCobro(cuota)
+b3 -> c2 : registrarCobro(idPlan, idCuota, datos)
+c2 -> e1 : registrar_cobro_cuota_transaccional(...)
+c2 -> e2 : actualizar monto y estado de cuota
+c2 -> e6 : registrar_bitacora(...)
+c2 --> b3
+== Anular plan ==
+a1 -> b3 : anularPlan(plan)
+b3 -> c2 : anularPlan(idPlan, motivo)
+c2 -> e1 : anular_plan_transaccional(...)
+c2 -> e2 : anular cuotas del plan
+c2 -> e6 : registrar_bitacora(...)
+c2 --> b3
+@enduml

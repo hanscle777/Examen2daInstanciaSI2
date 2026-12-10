@@ -378,8 +378,22 @@ def consult(token, data, empresa=None):
     explicit_works = [w['id_obra'] for w in works if re.search(r'\b' + re.escape(normalize(w['nombre'])) + r'\b', normalize(question)) or (w.get('codigo') and re.search(r'\b' + re.escape(normalize(w['codigo'])) + r'\b', normalize(question)))]
     effective_work = explicit_works[0] if len(explicit_works) == 1 else navigation_work
 
+    preplan = ReadPlan(accion='reportes', solicitudes=[selected]) if selected is not None else _plan(
+        question, available, works, previous, topic, can_crm, sources, previous_queries,
+        recent=recent, user_role=ctx.rol, id_obra_contexto=effective_work, permisos=ctx.permisos, modulos=modules
+    )
+    deterministic_report = (
+        isinstance(preplan, ReadPlan)
+        and preplan.accion == 'reportes'
+        and bool(preplan.solicitudes)
+    ) or (
+        isinstance(preplan, dict)
+        and preplan.get('estado') == 'ready'
+        and bool(preplan.get('solicitud'))
+    )
+
     # Orquestador IA Multi-Perfil con DeepSeek Function Calling y contexto de 6 compartimentos
-    if selected is None:
+    if selected is None and not deterministic_report:
         from app.services.ai import context_manager, orchestrator
         try:
             ai_provider = get_provider()
@@ -423,10 +437,7 @@ def consult(token, data, empresa=None):
             except ProviderError:
                 pass  # Fallback automático y transparente al flujo determinista local
 
-    plan = ReadPlan(accion='reportes', solicitudes=[selected]) if selected is not None else _plan(
-        question, available, works, previous, topic, can_crm, sources, previous_queries,
-        recent=recent, user_role=ctx.rol, id_obra_contexto=effective_work, permisos=ctx.permisos, modulos=modules
-    )
+    plan = preplan
     if isinstance(plan, dict) and plan.get('solicitud') and plan.get('estado') == 'needs_clarification' and navigation_work:
         pending = ReportRequest.model_validate(plan['solicitud'])
         if REGISTRY[pending.reporte].obra and not pending.filtros.id_obra and not re.search(r'\b(?:obra|proyecto)\s+\S+', normalize(question)):

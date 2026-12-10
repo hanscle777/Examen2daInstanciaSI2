@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Escrow } from './escrow';
+import { EscrowService } from './escrow';
 
 describe('Escrow', () => {
-  let service: Escrow;
+  let service: EscrowService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Escrow);
+    service = TestBed.inject(EscrowService);
   });
 
   it('should be created', () => {

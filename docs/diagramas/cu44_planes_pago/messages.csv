@@ -1,0 +1,24 @@
+numero,origen,destino,mensaje,grado
+1,a1,b1,verResumen/filtrar,CONFIRMADO
+2,a1,b2,crearPlan,CONFIRMADO
+3,a1,b3,ver/cobrar/anular,CONFIRMADO
+4,a2,b1,misPlanes,CONFIRMADO
+5,a2,b3,ver mi cronograma,CONFIRMADO
+6,b1,c1,listarPlanes/obtenerResumen,CONFIRMADO
+7,b3,c1,obtenerPlan,CONFIRMADO
+8,b2,c2,crearPlan,CONFIRMADO
+9,b3,c2,registrarCobro/anularPlan,CONFIRMADO
+10,c1,e1,listar_planes,CONFIRMADO
+11,c1,e1,obtener_plan_por_id,CONFIRMADO
+12,c1,e4,obtener_id_cliente_por_usuario_empresa,CONFIRMADO
+13,c2,e3,obtener_unidad_con_empresa,CONFIRMADO
+14,c2,e4,obtener_cliente_con_empresa,CONFIRMADO
+15,c2,e1,existe_plan_activo_unidad,CONFIRMADO
+16,c2,e1,generar_codigo_plan,CONFIRMADO
+17,c2,e1,crear_plan_con_cuotas,CONFIRMADO
+18,c2,e2,generar_cronograma_cuotas,CONFIRMADO
+19,c2,e1,registrar_cobro_cuota_transaccional,CONFIRMADO
+20,c2,e2,actualizar cuota,CONFIRMADO
+21,c2,e1,anular_plan_transaccional,CONFIRMADO
+22,c2,e5,validar_usuario_cobro,CONFIRMADO
+23,c2,e6,registrar_bitacora,CONFIRMADO

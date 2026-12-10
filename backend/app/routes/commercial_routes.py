@@ -82,6 +82,20 @@ def _resolver_y_autorizar_empresa(empresa_ref: str, request: Request) -> dict:
     return empresa
 
 
+def _extraer_token_opcional(request: Request) -> dict | None:
+    auth_header = request.headers.get('Authorization') or ''
+    if not auth_header.lower().startswith('bearer '):
+        return None
+    raw_token = auth_header.split(' ', 1)[1].strip()
+    if not raw_token:
+        return None
+    decoded = decode_access_token(raw_token)
+    if not decoded.get('success'):
+        return None
+    payload = decoded.get('payload') or {}
+    return payload if isinstance(payload, dict) else None
+
+
 @router.get('/empresas')
 def get_empresas_comerciales():
     """Lista las empresas constructoras disponibles para el portal de clientes potenciales."""

@@ -1,0 +1,39 @@
+@startuml
+title CU43 - Comunicacion (reuniones de obra)
+left to right direction
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam circle {
+ BackgroundColor #E7F8FA
+ BorderColor #167D91
+}
+actor "Jefe de Obra / Supervisor" as a1
+circle "Bandeja de reuniones\n<<boundary>>" as b1
+circle "Formulario de reunion\n<<boundary>>" as b2
+circle "Detalle de minuta\n<<boundary>>" as b3
+circle "Consulta de reuniones\n<<control>>" as c1
+circle "Gestion de reuniones\n<<control>>" as c2
+circle "Reunion de obra\n<<entity>>" as e1
+circle "Obra\n<<entity>>" as e2
+circle "Usuario\n<<entity>>" as e3
+circle "Bitacora\n<<entity>>" as e4
+a1 --> b1 : 1: filtrar
+a1 --> b2 : 2: registrar/editar
+a1 --> b3 : 3: ver/cambiar estado
+b1 --> c1 : 4: listarReuniones
+b3 --> c1 : 5: obtenerReunion
+b2 --> c2 : 6: registrarReunion
+b2 --> c2 : 7: actualizarReunion
+b3 --> c2 : 8: cambiarEstadoReunion
+c1 --> e1 : 9: listar_reuniones
+c1 --> e1 : 10: obtener_reunion_por_id
+c1 --> e2 : 11: obtener_obra_con_empresa
+c2 --> e2 : 12: obtener_obra_con_empresa
+c2 --> e1 : 13: generar_codigo_reunion
+c2 --> e1 : 14: crear_reunion
+c2 --> e1 : 15: actualizar_reunion
+c2 --> e1 : 16: cambiar_estado_reunion
+c2 --> e3 : 17: validar_usuario_cierre
+c2 --> e4 : 18: registrar_bitacora
+@enduml

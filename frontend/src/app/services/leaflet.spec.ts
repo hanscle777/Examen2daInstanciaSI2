@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Leaflet } from './leaflet';
+import { LeafletService } from './leaflet';
 
 describe('Leaflet', () => {
-  let service: Leaflet;
+  let service: LeafletService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Leaflet);
+    service = TestBed.inject(LeafletService);
   });
 
   it('should be created', () => {

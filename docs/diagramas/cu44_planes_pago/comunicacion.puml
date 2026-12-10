@@ -1,0 +1,47 @@
+@startuml
+title CU44 - Comunicacion (planes de cuotas y cobros)
+left to right direction
+skinparam shadowing false
+skinparam linetype ortho
+skinparam defaultFontName Arial
+skinparam circle {
+ BackgroundColor #E7F8FA
+ BorderColor #167D91
+}
+actor "Administrador / Jefe de Obra" as a1
+actor "Cliente (consulta propia)" as a2
+circle "Panel de planes y cartera\n<<boundary>>" as b1
+circle "Formulario de plan\n<<boundary>>" as b2
+circle "Cronograma de cuotas\n<<boundary>>" as b3
+circle "Consulta de planes\n<<control>>" as c1
+circle "Gestion de planes\n<<control>>" as c2
+circle "Plan de pago\n<<entity>>" as e1
+circle "Cuota\n<<entity>>" as e2
+circle "Unidad inmobiliaria\n<<entity>>" as e3
+circle "Cliente CRM\n<<entity>>" as e4
+circle "Usuario\n<<entity>>" as e5
+circle "Bitacora\n<<entity>>" as e6
+a1 --> b1 : 1: verResumen/filtrar
+a1 --> b2 : 2: crearPlan
+a1 --> b3 : 3: ver/cobrar/anular
+a2 --> b1 : 4: misPlanes
+a2 --> b3 : 5: ver mi cronograma
+b1 --> c1 : 6: listarPlanes/obtenerResumen
+b3 --> c1 : 7: obtenerPlan
+b2 --> c2 : 8: crearPlan
+b3 --> c2 : 9: registrarCobro/anularPlan
+c1 --> e1 : 10: listar_planes
+c1 --> e1 : 11: obtener_plan_por_id
+c1 --> e4 : 12: obtener_id_cliente_por_usuario_empresa
+c2 --> e3 : 13: obtener_unidad_con_empresa
+c2 --> e4 : 14: obtener_cliente_con_empresa
+c2 --> e1 : 15: existe_plan_activo_unidad
+c2 --> e1 : 16: generar_codigo_plan
+c2 --> e1 : 17: crear_plan_con_cuotas
+c2 --> e2 : 18: generar_cronograma_cuotas
+c2 --> e1 : 19: registrar_cobro_cuota_transaccional
+c2 --> e2 : 20: actualizar cuota
+c2 --> e1 : 21: anular_plan_transaccional
+c2 --> e5 : 22: validar_usuario_cobro
+c2 --> e6 : 23: registrar_bitacora
+@enduml

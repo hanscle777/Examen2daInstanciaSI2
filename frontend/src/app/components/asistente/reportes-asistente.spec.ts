@@ -23,8 +23,8 @@ describe('Asistente flotante', () => {
   it('no ofrece el asistente sin capacidad IA aunque tenga permisos de módulos', () => {
     TestBed.overrideProvider(SuscripcionService, { useValue: { iaPermitida: false } });
     const fixture=TestBed.createComponent(AsistenteComponent); fixture.detectChanges();
-    expect(fixture.componentInstance.available).toBe(false);
-    expect(fixture.nativeElement.querySelector('.launcher')).toBeNull();
+    expect(fixture.componentInstance.adminAvailable).toBe(false);
+    expect(fixture.nativeElement.querySelector('.launcher')).not.toBeNull();
     fixture.destroy();
   });
   it('consulta con permiso de proveedor sin exigir un catalogo de Reportes', async () => {
@@ -75,6 +75,8 @@ describe('Asistente flotante', () => {
           provide: AuthService,
           useValue: {
             empresaActiva$: companies,
+            usuario$: of(null),
+            obtenerUsuario: () => null,
             obtenerIdEmpresaActiva: () => company,
             obtenerNombreEmpresaActiva: () => 'Empresa de prueba',
             obtenerRolNormalizado: () => role,

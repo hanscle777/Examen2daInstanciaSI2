@@ -1,0 +1,161 @@
+@startuml
+title Diagrama de código — Consultar proyectos y unidades como cliente
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class MainClienteComponent <<Angular>> {
+  +usuarioActual: Usuario
+  +proyectos: Proyecto[]
+  +cargando: boolean
+  +ngOnInit()
+  +cargarProyectosCliente()
+  +cerrarSesion()
+}
+
+class AsistenteComercialScreen <<Flutter>> {
+  +buscarUnidades()
+  +consultarCatalogo()
+  +solicitarContacto()
+  +mostrarComparativa()
+  +consultarCostoEstimado()
+}
+
+class ProyectosService <<Angular service>> {
+  +listarProyectos()
+  +obtenerProyectoDetalle(id)
+}
+
+class ComercialAssistantService <<service>> {
+  +obtener_catalogo_inicial_comercial(id_empresa)
+  +procesar_consulta_comercial(id_empresa, solicitud)
+  +estimar_costo(id_empresa, solicitud)
+  +registrar_contacto(id_empresa, solicitud)
+}
+
+class ComercialQueryEngine <<domain service>> {
+  +buscar_unidades(unidades, criterios)
+  +aplicar_filtros()
+  +generar_recomendaciones()
+  +generar_comparativa()
+}
+
+class CommercialRouter <<route>> {
+  +get_empresas_comerciales()
+  +get_catalogo_empresa(empresa)
+  +post_chat_comercial(empresa, solicitud)
+  +post_estimar_costo(empresa, solicitud)
+  +post_contacto(empresa, solicitud)
+  +post_matriz_comparativa(empresa, solicitud)
+}
+
+class ObraRouter <<route>> {
+  +get_proyectos(token)
+  +get_proyecto_detalle(id, token)
+}
+
+class UnidadRouter <<route>> {
+  +get_unidades(id_obra, token)
+  +get_unidad(id_obra, id_unidad, token)
+}
+
+class ObraServices <<service>> {
+  +listar_obras(token)
+  +obtener_obra_detalle(id, token)
+  -validar_empresa_usuario()
+}
+
+class UnidadServices <<service>> {
+  +listar_unidades(id_obra, token)
+  +obtener_unidad(id_obra, id_unidad, token)
+  -validar_acceso_unidad()
+}
+
+class CommercialRepos <<repos>> {
+  -db: PostgreSQL
+  +listar_empresas_comerciales()
+  +resolver_empresa_comercial(ref)
+  +listar_unidades_comerciales(id_empresa)
+  +listar_modelos_unidades(id_empresa)
+  +registrar_cliente_interesado(datos)
+  +registrar_interaccion_crm(datos)
+}
+
+class ObraRepos <<repos>> {
+  -db: PostgreSQL
+  +listar_obras(id_empresa)
+  +obtener_obra(id_obra, id_empresa)
+}
+
+class UnidadRepos <<repos>> {
+  -db: PostgreSQL
+  +listar_unidades(id_obra, id_empresa)
+  +obtener_unidad(id_obra, id_unidad)
+}
+
+class Proyecto <<entity>> {
+  +id_obra: int
+  +id_empresa: int
+  +nombre: varchar
+  +estado_obra: varchar
+  +fecha_inicio: date
+  +fecha_fin: date
+  +consultar()
+  +consultar_avance()
+}
+
+class UnidadInmobiliaria <<entity>> {
+  +id_unidad: int
+  +id_obra: int
+  +codigo: varchar
+  +tipo_unidad: varchar
+  +precio_venta: numeric
+  +estado_comercial: varchar
+  +publicado_comercial: boolean
+  +esta_disponible(): boolean
+}
+
+class ModeloUnidad {
+  +id_modelo: int
+  +nombre: varchar
+  +tipo_estilo: varchar
+  +area_m2: numeric
+  +dormitorios: int
+}
+
+class Cliente {
+  +id_usuario: int
+  +id_empresa: int
+  +nombre: varchar
+  +consultar_proyectos()
+  +consultar_unidades()
+  +registrar_interes()
+}
+
+class PostgreSQL <<database>> {
+  t_obra
+  t_unidad_construccion
+  t_unidad_modelo
+  t_crm_cliente
+  t_crm_interaccion
+  t_crm_cliente_unidad
+}
+
+MainClienteComponent --> ProyectosService : consulta
+ProyectosService --> ObraRouter : HTTP
+AsistenteComercialScreen --> CommercialRouter : HTTP público
+ObraRouter --> ObraServices : invoca
+UnidadRouter --> UnidadServices : invoca
+CommercialRouter --> ComercialAssistantService : invoca
+ComercialAssistantService --> ComercialQueryEngine : filtra
+ComercialAssistantService --> CommercialRepos : consulta y registra
+ObraServices --> ObraRepos : consulta
+UnidadServices --> UnidadRepos : consulta
+ObraRepos --> PostgreSQL : SQL
+UnidadRepos --> PostgreSQL : SQL
+CommercialRepos --> PostgreSQL : SQL
+Proyecto "1" *-- "0..*" UnidadInmobiliaria
+UnidadInmobiliaria "0..*" --> "0..1" ModeloUnidad
+Cliente "1" --> "0..*" Proyecto : consulta
+Cliente "1" --> "0..*" UnidadInmobiliaria : expresa interés
+@enduml

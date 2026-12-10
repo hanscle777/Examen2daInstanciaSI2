@@ -1,0 +1,136 @@
+@startuml
+title Diagrama de código — CU33 Gestionar garantías y servicio posventa
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class PosventaRouter <<route>> {
+  +listar_opciones_garantia()
+  +registrar_garantia(dto)
+  +listar_garantias(filtros)
+  +registrar_solicitud(dto)
+  +listar_solicitudes(filtros)
+  +obtener_detalle_solicitud(id)
+  +clasificar_solicitud(id, dto)
+  +asignar_responsable(id, dto)
+  +registrar_atencion(id, dto)
+  +subir_evidencia(id, archivo)
+  +descargar_evidencia(id)
+}
+
+class PosventaServices <<service>> {
+  +listar_opciones_garantia(token)
+  +registrar_garantia_inmobiliaria(token, datos)
+  +consultar_garantias(token, filtros)
+  +registrar_solicitud_posventa(token, datos)
+  +consultar_solicitudes_posventa(token, filtros)
+  +consultar_detalle_solicitud_posventa(token, id)
+  +clasificar_solicitud_posventa(token, id, datos)
+  +asignar_responsable_atencion(token, id, datos)
+  +gestionar_atencion_solicitud(token, id, datos)
+  +subir_evidencia_solicitud(token, id, archivo)
+  -validar_pertenencia_tenant()
+  -validar_transicion_estado()
+  -validar_cobertura_garantia()
+}
+
+class PosventaRepos <<repos>> {
+  -db: PostgreSQL
+  +listar_opciones_garantia(id_empresa)
+  +registrar_garantia(datos)
+  +listar_garantias(filtros)
+  +crear_solicitud(datos)
+  +listar_solicitudes(filtros)
+  +obtener_detalle_solicitud(id)
+  +actualizar_clasificacion(datos)
+  +asignar_supervisor(datos)
+  +actualizar_atencion(datos)
+  +guardar_evidencia(datos)
+  +registrar_bitacora(datos)
+}
+
+class UnidadGarantia {
+  +id_garantia: int
+  +id_unidad: int
+  +id_cliente: int
+  +tipo_garantia: varchar
+  +fecha_inicio: date
+  +fecha_fin: date
+  +estado: varchar
+  +esta_vigente(): boolean
+}
+
+class SolicitudPosventa {
+  +id_solicitud: int
+  +codigo_solicitud: varchar
+  +id_unidad: int
+  +id_cliente: int
+  +id_garantia: int
+  +categoria: varchar
+  +prioridad: varchar
+  +estado: varchar
+  +registrar()
+  +clasificar()
+  +asignar()
+  +cerrar()
+}
+
+class EvidenciaPosventa {
+  +id_evidencia: int
+  +id_solicitud: int
+  +tipo_evidencia: varchar
+  +archivo_url: varchar
+  +subir()
+  +descargar()
+}
+
+class BitacoraPosventa {
+  +id_bitacora: int
+  +id_solicitud: int
+  +tipo_evento: varchar
+  +descripcion: text
+  +registrar()
+}
+
+class UnidadConstruccion {
+  +id_unidad: int
+  +id_obra: int
+  +id_empresa: int
+  +codigo: varchar
+}
+
+class ClienteCRM {
+  +id_cliente: int
+  +nro_usuario: int
+  +nombre_completo: varchar
+}
+
+class Usuario {
+  +nro_usuario: int
+  +nombre_usuario: varchar
+  +id_empresa: int
+}
+
+class PostgreSQL <<database>> {
+  t_unidad_garantia
+  t_posventa_solicitud
+  t_posventa_evidencia
+  t_posventa_bitacora
+  t_unidad_construccion
+  t_crm_cliente
+  t_usuario
+}
+
+PosventaRouter --> PosventaServices : invoca
+PosventaServices --> PosventaRepos : persiste y consulta
+PosventaRepos --> PostgreSQL : SQL parametrizado
+PosventaServices --> UnidadGarantia : valida cobertura
+PosventaServices --> SolicitudPosventa : procesa ciclo
+PosventaServices --> EvidenciaPosventa : administra
+PosventaServices --> BitacoraPosventa : registra trazabilidad
+SolicitudPosventa "1" *-- "0..*" EvidenciaPosventa
+SolicitudPosventa "1" *-- "1..*" BitacoraPosventa
+UnidadConstruccion "1" --> "0..*" UnidadGarantia
+ClienteCRM "1" --> "0..*" SolicitudPosventa
+Usuario "0..1" --> "0..*" SolicitudPosventa : atiende o asigna
+@enduml

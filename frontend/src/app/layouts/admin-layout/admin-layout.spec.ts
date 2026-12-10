@@ -18,6 +18,7 @@ describe('Navegación compatible con la sesión existente', () => {
     TestBed.configureTestingModule({ imports: [AdminLayoutComponent], providers: [provideRouter([]),
       { provide: AuthService, useValue: {
         empresaActiva$: companies, empresaSeleccionada$: companies,
+        usuario$: of(null),
         obtenerUsuario: () => ({ nombre_completo: 'Usuario de prueba', nombre_rol: 'ROL_PERSONALIZADO', nombre_empresa: 'Empresa original', id_empresa: 7 }),
         obtenerEmpresaSeleccionada: () => ({ id_empresa: company }), obtenerEmpresaActiva: () => ({ id_empresa: company }),
         obtenerIdEmpresaActiva: () => company, obtenerNombreEmpresaActiva: () => `Empresa ${company}`,
@@ -48,7 +49,7 @@ describe('Navegación compatible con la sesión existente', () => {
     expect(fixture.nativeElement.querySelector('a[aria-label="Ver obras"] svg')).not.toBeNull(); fixture.destroy();
   });
   it('Nuevo y Gestión tienen destinos diferentes; asignaciones usan una obra confirmada', () => {
-    const fixture = TestBed.createComponent(AdminLayoutComponent); const component = fixture.componentInstance;
+    const fixture = TestBed.createComponent(AdminLayoutComponent); fixture.detectChanges(); const component = fixture.componentInstance;
     const items = component.sections.flatMap(section => section.items);
     expect(component.itemQuery(items.find(item => item.id === 'nuevo')!)).toEqual({ tab: 'nuevo' });
     expect(component.itemQuery(items.find(item => item.id === 'gestion')!)).toEqual({ tab: 'gestion' });
@@ -73,7 +74,7 @@ describe('Navegación compatible con la sesión existente', () => {
     } });
     const fixture=TestBed.createComponent(AdminLayoutComponent); fixture.detectChanges();
     expect(fixture.componentInstance.sections.some(section => section.id==='ia')).toBe(false);
-    expect(fixture.nativeElement.querySelector('app-asistente')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.panel-header-center')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('modo de solo lectura');
     fixture.destroy();
   });

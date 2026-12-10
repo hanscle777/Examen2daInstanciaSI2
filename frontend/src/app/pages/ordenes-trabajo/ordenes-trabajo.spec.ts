@@ -25,6 +25,7 @@ describe('OT afectada por incidencia', () => {
         {provide: Router, useValue: {navigate: vi.fn()}},
         {provide: AuthService, useValue: {
           empresaActiva$: of(null), obtenerIdEmpresaActiva: () => 1,
+          obtenerEmpresaActiva: () => ({ id_empresa: 1 }),
           esVistaGlobal: () => false
         }}
       ]

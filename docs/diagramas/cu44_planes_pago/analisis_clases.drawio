@@ -1,0 +1,98 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cu44-clases" name="CU44 Clases">
+    <mxGraphModel dx="1600" dy="1160" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1620" pageHeight="1180" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a1" value="Administrador / Jefe de Obra" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;fillColor=none;fontSize=14;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20" y="60" width="110" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Cliente (consulta propia)" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;fillColor=none;fontSize=14;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20" y="560" width="110" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" value="&lt;b&gt;PanelPlanesPago&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;boundary&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+filtrar(filtros)&lt;br&gt;+verResumen()&lt;br&gt;+verCronograma(plan)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="40" width="260" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" value="&lt;b&gt;FormularioPlan&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;boundary&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_unidad&lt;br&gt;-id_cliente&lt;br&gt;-moneda&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+crearPlan(datos)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="300" width="260" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" value="&lt;b&gt;CronogramaCuotas&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;boundary&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+abrirCobro(cuota)&lt;br&gt;+confirmarCobro(datos)&lt;br&gt;+anularPlan(plan, motivo)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="180" y="560" width="260" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="k4" value="&lt;b&gt;PlanPagoConsultaControl&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;control&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+listarPlanes(token, filtros)&lt;br&gt;+obtenerPlan(id, token)&lt;br&gt;+obtenerResumen(token, filtros)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="40" width="260" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="k5" value="&lt;b&gt;PlanPagoGestionControl&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;control&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+crearPlan(datos, token)&lt;br&gt;+registrarCobro(idPlan, idCuota, datos, token)&lt;br&gt;+anularPlan(idPlan, motivo, token)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="500" y="330" width="260" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="k6" value="&lt;b&gt;PlanPagoUnidad&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;entity&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_plan_pago: int&lt;br&gt;-codigo: String&lt;br&gt;-moneda: String&lt;br&gt;-monto_total: Decimal&lt;br&gt;-cuota_inicial: Decimal&lt;br&gt;-monto_financiado: Decimal&lt;br&gt;-numero_cuotas: int&lt;br&gt;-frecuencia: String&lt;br&gt;-fecha_inicio: Date&lt;br&gt;-estado: String&lt;br&gt;-motivo_anulacion: String&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+saldoPendiente(): Decimal&lt;br&gt;+estaEnMora(): boolean" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="30" width="260" height="326" as="geometry" />
+        </mxCell>
+        <mxCell id="k7" value="&lt;b&gt;CuotaUnidad&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;entity&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_cuota: int&lt;br&gt;-numero_cuota: int&lt;br&gt;-fecha_vencimiento: Date&lt;br&gt;-monto_programado: Decimal&lt;br&gt;-monto_pagado: Decimal&lt;br&gt;-estado: String&lt;br&gt;-metodo_pago: String&lt;br&gt;-fecha_ultimo_pago: DateTime&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;+saldo(): Decimal&lt;br&gt;+estadoEfectivo(fechaCorte): String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="400" width="260" height="272" as="geometry" />
+        </mxCell>
+        <mxCell id="k8" value="&lt;b&gt;UnidadConstruccion&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;entity&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_unidad: int&lt;br&gt;-codigo: String&lt;br&gt;-nombre: String&lt;br&gt;-precio_venta: Decimal&lt;br&gt;-id_obra: int" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="860" y="700" width="260" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="k9" value="&lt;b&gt;ClienteCRM&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;entity&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_cliente: int&lt;br&gt;-nombre_completo: String&lt;br&gt;-ci: String&lt;br&gt;-email: String&lt;br&gt;-estado: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="400" width="260" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="k10" value="&lt;b&gt;Usuario&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;entity&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_usuario: int&lt;br&gt;-username: String&lt;br&gt;-nombre_completo: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="620" width="260" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="k11" value="&lt;b&gt;Bitacora&lt;/b&gt;&lt;br&gt;&lt;i&gt;&amp;#171;entity&amp;#187;&lt;/i&gt;&lt;br&gt;&lt;hr size=1&gt;&lt;br&gt;-id_bitacora: int&lt;br&gt;-modulo: String&lt;br&gt;-accion: String&lt;br&gt;-descripcion: String&lt;br&gt;-ip: String" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="810" width="260" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="r0" value="interactua" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="k1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r0b" value="consulta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2" target="k3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="solicita" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k1" target="k4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="solicita" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k2" target="k5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="consulta" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k3" target="k4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="gestiona" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k3" target="k5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="utiliza" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k4" target="k6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r6" value="resuelve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k4" target="k9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r7" value="crea" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k5" target="k6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r8" value="genera" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k5" target="k7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r9" value="valida" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k5" target="k8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r10" value="valida" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k5" target="k9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r11" value="resuelve" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k5" target="k10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r12" value="audita" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k5" target="k11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r13" value="1 .. 1..*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k6" target="k7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r14" value="0..* .. 1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="k6" target="k8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,166 @@
+@startuml
+title Diagrama de código — Gestionar inspecciones y control de calidad
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class InspeccionRouter <<route / propuesta>> {
+  +crear_inspeccion(dto)
+  +listar_inspecciones(filtros)
+  +obtener_inspeccion(id)
+  +registrar_hallazgo(id, dto)
+  +aprobar_inspeccion(id)
+  +rechazar_inspeccion(id, motivo)
+  +crear_incidencia(id, dto)
+  +subir_evidencia(id, archivo)
+  +consultar_historial(filtros)
+}
+
+class InspeccionServices <<service / propuesta>> {
+  +crear_inspeccion(token, datos)
+  +listar_inspecciones(token, filtros)
+  +registrar_hallazgo(token, id, datos)
+  +aprobar_inspeccion(token, id)
+  +rechazar_inspeccion(token, id, motivo)
+  +generar_incidencia_correctiva(token, id, datos)
+  +subir_evidencia(token, id, archivo)
+  +consultar_historial(token, filtros)
+  -validar_unidad_pertenece_obra()
+  -validar_inspector_y_tenant()
+  -validar_transicion_calidad()
+  -sincronizar_incidencia()
+}
+
+class InspeccionRepos <<repos / propuesta>> {
+  -db: PostgreSQL
+  +crear_inspeccion(datos)
+  +listar_inspecciones(filtros)
+  +obtener_inspeccion(id)
+  +actualizar_estado(datos)
+  +guardar_hallazgo(datos)
+  +guardar_evidencia(datos)
+  +registrar_aprobacion(datos)
+  +listar_historial(filtros)
+}
+
+class IncidenciaRouter <<route existente>> {
+  +get_incidencias(filtros)
+  +post_incidencia(dto)
+  +put_incidencia(id, dto)
+  +asignar_responsable(id, dto)
+  +actualizar_estado(id, estado)
+  +subir_evidencia(id, archivo)
+}
+
+class IncidenciaServices <<service existente>> {
+  +listar(token, filtros)
+  +registrar(token, datos)
+  +actualizar(token, id, datos)
+  +autorizar_atencion(id, token)
+  +asignar_responsable(token, id, datos)
+  +actualizar_estado(token, id, estado)
+  +subir_evidencia(token, id, archivo)
+  -validar_transiciones()
+  -validar_autorizacion_recurso()
+}
+
+class IncidenciaRepos <<repos existente>> {
+  -db: PostgreSQL
+  +listar(filtros)
+  +registrar(datos)
+  +actualizar(datos)
+  +asignar_responsable(datos)
+  +registrar_estado(datos)
+  +guardar_evidencia(datos)
+}
+
+class Inspeccion <<entity propuesta>> {
+  +id_inspeccion: int
+  +id_obra: int
+  +id_unidad: int
+  +id_inspector: int
+  +tipo_inspeccion: varchar
+  +estado: varchar
+  +fecha_inspeccion: timestamp
+  +resultado: varchar
+  +crear()
+  +registrar_hallazgo()
+  +aprobar()
+  +rechazar()
+}
+
+class HallazgoCalidad <<entity propuesta>> {
+  +id_hallazgo: int
+  +id_inspeccion: int
+  +categoria: varchar
+  +descripcion: text
+  +severidad: varchar
+  +estado: varchar
+  +generar_incidencia()
+}
+
+class EvidenciaInspeccion <<entity propuesta>> {
+  +id_evidencia: int
+  +id_inspeccion: int
+  +tipo_archivo: varchar
+  +archivo_url: varchar
+  +subir()
+  +consultar()
+}
+
+class Incidencia <<entity existente>> {
+  +id_incidencia: int
+  +id_obra: int
+  +id_unidad: int
+  +id_responsable: int
+  +tipo: varchar
+  +prioridad: varchar
+  +estado: varchar
+  +registrar()
+  +asignar()
+  +resolver()
+  +cerrar()
+}
+
+class OrdenTrabajo {
+  +id_orden_trabajo: int
+  +id_incidencia: int
+  +id_responsable: int
+  +estado: varchar
+  +generar()
+  +completar()
+}
+
+class BitacoraCalidad <<entity propuesta>> {
+  +id_bitacora: int
+  +id_inspeccion: int
+  +accion: varchar
+  +usuario: int
+  +fecha: timestamp
+  +registrar()
+}
+
+class PostgreSQL <<database>> {
+  t_incidencia
+  t_incidencia_evidencia
+  t_orden_trabajo
+  t_inspeccion
+  t_inspeccion_hallazgo
+  t_inspeccion_evidencia
+  t_unidad_construccion
+  t_usuario
+}
+
+InspeccionRouter --> InspeccionServices : invoca
+InspeccionServices --> InspeccionRepos : persiste
+InspeccionServices --> IncidenciaServices : genera incidencia correctiva
+InspeccionRepos --> PostgreSQL : SQL
+IncidenciaRouter --> IncidenciaServices : existe
+IncidenciaServices --> IncidenciaRepos : existe
+IncidenciaRepos --> PostgreSQL : SQL
+Inspeccion "1" *-- "0..*" HallazgoCalidad
+Inspeccion "1" *-- "0..*" EvidenciaInspeccion
+Inspeccion "1" *-- "1..*" BitacoraCalidad
+HallazgoCalidad "0..*" --> "0..1" Incidencia : crea
+Incidencia "1" --> "0..*" OrdenTrabajo
+@enduml

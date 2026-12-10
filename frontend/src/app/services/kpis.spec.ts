@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Kpis } from './kpis';
+import { KpisService } from './kpis';
 
 describe('Kpis', () => {
-  let service: Kpis;
+  let service: KpisService;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Kpis);
+    service = TestBed.inject(KpisService);
   });
 
   it('should be created', () => {

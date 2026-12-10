@@ -1,0 +1,156 @@
+@startuml
+title Diagrama de código — Gestionar operación offline y sincronización
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class OfflineDatabase <<SQLite / propuesta>> {
+  +operaciones: OperacionOffline[]
+  +cache_catalogo: CatalogoLocal[]
+  +recibos: ReciboSincronizacion[]
+  +guardarOperacion()
+  +listarPendientes()
+  +actualizarEstado()
+  +guardarRecibo()
+  +guardarCatalogo()
+}
+
+class SyncManager <<control / propuesta>> {
+  +detectarConectividad()
+  +guardarOperacionOffline(dto)
+  +prepararLote()
+  +sincronizarPendientes()
+  +procesarRecibos()
+  +reintentarOperacion(id)
+  +resolverRechazo(recibo)
+  +actualizarCatalogoLocal()
+  -generar_uuid()
+  -validar_payload()
+}
+
+class NetworkAdapter <<adapter / propuesta>> {
+  +esta_conectado(): boolean
+  +enviar_lote(lote)
+  +actualizar_catalogo(id_empresa)
+  +obtener_resultados()
+  -reintentar_transporte()
+}
+
+class SyncRouter <<route / propuesta>> {
+  +post_lote_sincronizacion(lote)
+  +get_operacion(uuid)
+  +get_recibos(ids)
+  +get_catalogo_offline(id_empresa)
+  +post_reintento(uuid)
+}
+
+class SyncServices <<service / propuesta>> {
+  +procesar_lote(token, lote)
+  +validar_tenant(token, payload)
+  +buscar_uuid_ya_procesado(uuid)
+  +validar_permisos_operacion(token, tipo)
+  +persistir_operacion_atomica(payload)
+  +generar_recibo(resultado)
+  +resolver_conflicto(payload)
+  -aplicar_reintentos()
+  -ejecutar_rollback()
+}
+
+class SyncRepos <<repos / propuesta>> {
+  -db: PostgreSQL
+  +buscar_por_uuid(uuid)
+  +registrar_operacion(datos)
+  +obtener_version_actual(datos)
+  +aplicar_incidencia_offline(datos)
+  +aplicar_incidencia(datos)
+  +aplicar_reserva_crm(datos)
+  +actualizar_catalogo(datos)
+  +guardar_recibo(datos)
+}
+
+class OperacionOffline <<entity local>> {
+  +uuid_operacion: varchar
+  +tipo: varchar
+  +payload_json: text
+  +estado: varchar
+  +intentos: int
+  +motivo_error: text
+  +fecha_creacion: timestamp
+  +crear()
+  +marcar_enviando()
+  +marcar_sincronizada()
+  +marcar_rechazada()
+}
+
+class ColaSincronizacion <<entity local>> {
+  +id_cola: int
+  +uuid_operacion: varchar
+  +estado_envio: varchar
+  +orden_envio: int
+  +agregar_operacion()
+  +obtener_siguiente()
+  +reintentar()
+}
+
+class ReciboSincronizacion <<entity propuesta>> {
+  +uuid_operacion: varchar
+  +estado: varchar
+  +id_referencia_central: int
+  +codigo_error: varchar
+  +mensaje: text
+  +fecha_respuesta: timestamp
+  +confirmar()
+  +rechazar()
+}
+
+class CatalogoLocal <<entity local>> {
+  +id_empresa: int
+  +datos_json: text
+  +fecha_descarga: timestamp
+  +consultar()
+  +actualizar()
+  +invalidar()
+}
+
+class EvidenciaLocal {
+  +id_evidencia_local: int
+  +uuid_operacion: varchar
+  +ruta_archivo: varchar
+  +estado_transferencia: varchar
+  +subir()
+  +reintentar()
+}
+
+class OperacionCentral <<entity PostgreSQL>> {
+  +id_operacion: int
+  +uuid_operacion: varchar
+  +id_empresa: int
+  +tipo: varchar
+  +estado: varchar
+  +procesar()
+}
+
+class PostgreSQL <<database>> {
+  t_operacion_offline
+  t_sincronizacion_recibo
+  t_incidencia
+  t_crm_cliente_unidad
+  t_unidad_construccion
+  t_usuario
+}
+
+OfflineDatabase "1" *-- "0..*" OperacionOffline
+OfflineDatabase "1" *-- "0..*" ColaSincronizacion
+OfflineDatabase "1" *-- "0..*" ReciboSincronizacion
+OfflineDatabase "1" *-- "0..1" CatalogoLocal
+OperacionOffline "1" *-- "0..*" EvidenciaLocal
+SyncManager --> OfflineDatabase : lee y escribe
+SyncManager --> NetworkAdapter : transporta
+NetworkAdapter --> SyncRouter : HTTP
+SyncRouter --> SyncServices : procesa lote
+SyncServices --> SyncRepos : persiste
+SyncRepos --> PostgreSQL : transacción e idempotencia
+SyncServices --> OperacionCentral : crea o actualiza
+SyncServices --> ReciboSincronizacion : genera
+OperacionOffline "1" --> "0..1" ReciboSincronizacion : identifica por UUID
+@enduml

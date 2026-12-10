@@ -1,0 +1,132 @@
+@startuml
+title Diagrama de código — CU31 Gestionar comercialización de unidades inmobiliarias
+left to right direction
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+class ComercializacionRouter <<route>> {
+  +get_unidades(filtros)
+  +get_resumen(filtros)
+  +get_unidad_comercial(id)
+  +get_disponibilidad_unidad(id)
+  +patch_unidad_comercial(id, datos)
+  +patch_publicacion_unidad(id, publicado)
+  +get_fotografias(id)
+  +post_fotografia(id, archivo)
+  +delete_fotografia(id, id_foto)
+  +listar_historial(id)
+}
+
+class ComercializacionServices <<service>> {
+  +listar_unidades(token, filtros)
+  +obtener_resumen(token, filtros)
+  +obtener_detalle_unidad(token, id)
+  +consultar_disponibilidad_unidad(token, id)
+  +actualizar_comercializacion(token, id, datos)
+  +cambiar_publicacion_unidad(token, id, publicado)
+  +listar_fotografias(token, id)
+  +subir_fotografia(token, id, archivo)
+  +eliminar_fotografia(token, id, id_foto)
+  +listar_historial(token, id)
+  -resolver_empresa(token, id_empresa)
+  -validar_disponibilidad_efectiva()
+  -registrar_evento_comercial()
+}
+
+class ComercializacionRepos <<repos>> {
+  -db: PostgreSQL
+  +listar_unidades_comercializacion(filtros)
+  +obtener_resumen_comercial(filtros)
+  +obtener_detalle_unidad(id, id_empresa)
+  +consultar_estado_crm(id_unidad)
+  +actualizar_unidad_comercial(datos)
+  +cambiar_publicacion(datos)
+  +listar_fotografias_unidad(id_unidad)
+  +guardar_fotografia(datos)
+  +eliminar_fotografia(id_foto)
+  +listar_historial_unidad(id_unidad)
+  +registrar_historial(datos)
+}
+
+class UnidadComercial <<entity>> {
+  +id_unidad: int
+  +id_obra: int
+  +id_empresa: int
+  +codigo: varchar
+  +tipo_unidad: varchar
+  +precio_venta: numeric
+  +moneda_comercial: varchar
+  +estado_comercial: varchar
+  +publicado_comercial: boolean
+  +descripcion_comercial: text
+  +esta_disponible(): boolean
+  +publicar()
+  +despublicar()
+  +actualizar_precio()
+}
+
+class FotografiaUnidad {
+  +id_fotografia: int
+  +id_unidad: int
+  +archivo_url: varchar
+  +orden: int
+  +subir()
+  +eliminar()
+}
+
+class HistorialComercialUnidad {
+  +id_evento: int
+  +id_unidad: int
+  +tipo_evento: varchar
+  +descripcion: text
+  +usuario_registro: int
+  +fecha_evento: timestamp
+  +registrar()
+}
+
+class ClienteComercial <<entity>> {
+  +id_cliente: int
+  +nombre: varchar
+  +estado_comercial: varchar
+  +registrar_interes()
+  +reservar()
+  +comprar()
+}
+
+class AsociacionCRMUnidad {
+  +id_asociacion: int
+  +id_cliente: int
+  +id_unidad: int
+  +estado: varchar
+  +fecha_asociacion: timestamp
+}
+
+class ProyectoInmobiliario {
+  +id_obra: int
+  +id_empresa: int
+  +nombre: varchar
+  +estado_obra: varchar
+}
+
+class PostgreSQL <<database>> {
+  t_unidad_construccion
+  t_unidad_fotografia
+  t_unidad_historial_comercial
+  t_crm_cliente
+  t_crm_cliente_unidad
+  t_obra
+}
+
+ComercializacionRouter --> ComercializacionServices : invoca
+ComercializacionServices --> ComercializacionRepos : consulta y persiste
+ComercializacionRepos --> PostgreSQL : SQL parametrizado
+ComercializacionServices --> UnidadComercial : administra
+ComercializacionServices --> FotografiaUnidad : administra
+ComercializacionServices --> HistorialComercialUnidad : audita
+ProyectoInmobiliario "1" *-- "0..*" UnidadComercial
+UnidadComercial "1" *-- "0..*" FotografiaUnidad
+UnidadComercial "1" *-- "0..*" HistorialComercialUnidad
+ClienteComercial "1" --> "0..*" AsociacionCRMUnidad
+UnidadComercial "1" --> "0..*" AsociacionCRMUnidad
+AsociacionCRMUnidad --> UnidadComercial : condiciona disponibilidad
+@enduml

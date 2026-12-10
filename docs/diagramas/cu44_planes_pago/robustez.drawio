@@ -1,0 +1,122 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cu44-robustez" name="CU44 Robustez">
+    <mxGraphModel dx="1520" dy="1020" grid="1" gridSize="10" page="1" pageScale="1" pageWidth="1540" pageHeight="1040" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a1" value="Administrador / Jefe de Obra" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;fillColor=none;fontSize=14;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20" y="300" width="120" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="Cliente (consulta propia)" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;fillColor=none;fontSize=14;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="20" y="720" width="120" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" value="Panel de planes y cartera" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="150" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" value="Formulario de plan" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="400" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" value="Cronograma de cuotas" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="300" y="650" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="Consulta de planes" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;fillColor=#fef3c7;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="220" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Gestion de planes" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;fillColor=#fef3c7;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="640" y="600" width="160" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="Plan de pago" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="980" y="90" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="Cuota" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="980" y="260" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="Unidad inmobiliaria" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="980" y="430" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Cliente CRM" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="980" y="600" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Usuario" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="980" y="770" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Bitacora" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="770" width="140" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" value="Consultar cartera" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" value="Crear plan" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" value="Ver / cobrar / anular" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4" value="Consultar mis planes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2" target="b1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5" value="Ver mi cronograma" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a2" target="b3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6" value="listarPlanes(filtros)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b1" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l7" value="obtenerResumen(filtros)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b1" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l8" value="obtenerPlan(id)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b3" target="c1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l9" value="crearPlan(datos)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b2" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l10" value="registrarCobro(...)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b3" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l11" value="anularPlan(id, motivo)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="b3" target="c2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l12" value="listar_planes()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l13" value="obtener_plan_por_id()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l14" value="obtener_id_cliente_por_usuario_empresa()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c1" target="e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l15" value="obtener_unidad_con_empresa()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l16" value="obtener_cliente_con_empresa()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l17" value="existe_plan_activo_unidad()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l18" value="generar_codigo_plan()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l19" value="crear_plan_con_cuotas()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l20" value="generar_cronograma_cuotas()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l21" value="registrar_cobro_cuota_transaccional()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l22" value="anular_plan_transaccional()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l23" value="validar_usuario_cobro()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l24" value="registrar_bitacora()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=none;strokeColor=#64748b;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="c2" target="e6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

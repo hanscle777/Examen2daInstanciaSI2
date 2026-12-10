@@ -1,0 +1,19 @@
+numero,origen,destino,mensaje,grado
+1,a1,b1,filtrar,CONFIRMADO
+2,a1,b2,registrar/editar,CONFIRMADO
+3,a1,b3,ver/cambiar estado,CONFIRMADO
+4,b1,c1,listarReuniones,CONFIRMADO
+5,b3,c1,obtenerReunion,CONFIRMADO
+6,b2,c2,registrarReunion,CONFIRMADO
+7,b2,c2,actualizarReunion,CONFIRMADO
+8,b3,c2,cambiarEstadoReunion,CONFIRMADO
+9,c1,e1,listar_reuniones,CONFIRMADO
+10,c1,e1,obtener_reunion_por_id,CONFIRMADO
+11,c1,e2,obtener_obra_con_empresa,CONFIRMADO
+12,c2,e2,obtener_obra_con_empresa,CONFIRMADO
+13,c2,e1,generar_codigo_reunion,CONFIRMADO
+14,c2,e1,crear_reunion,CONFIRMADO
+15,c2,e1,actualizar_reunion,CONFIRMADO
+16,c2,e1,cambiar_estado_reunion,CONFIRMADO
+17,c2,e3,validar_usuario_cierre,CONFIRMADO
+18,c2,e4,registrar_bitacora,CONFIRMADO

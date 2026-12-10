@@ -79,7 +79,7 @@ describe('Copias de respaldo: operaciones reales', () => {
     await component.guardar();
     fixture.detectChanges();
     expect(api.guardar).toHaveBeenCalledWith(component.programacion);
-    expect(fixture.nativeElement.textContent).toContain('Heartbeat pendiente de integración');
+    expect(fixture.nativeElement.textContent).toContain('Programación pausada.');
   });
   it('un respaldo en cola conserva su etapa hasta que el worker termine', async () => {
     const { fixture, api, component } = setup();
@@ -178,7 +178,7 @@ describe('Copias de respaldo: operaciones reales', () => {
     await component.descargar({ id: '1', estado: 'COMPLETADO' } as any);
     expect(api.descargar).not.toHaveBeenCalled();
     fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('producción no está habilitada');
+    expect(fixture.nativeElement.textContent).toContain('Integraciones pendientes');
   });
   it('consulta estados y metadatos reales de la cola sin truncar el ID bigint', async () => {
     const row = { id: '9223372036854775807', estado: 'COMPLETADO', origen: 'MANUAL', solicitud: { alcance: 'base_datos' },

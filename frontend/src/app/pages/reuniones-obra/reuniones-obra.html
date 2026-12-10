@@ -1,0 +1,251 @@
+<main class="reuniones-page">
+  <header class="page-head">
+    <div>
+      <span class="eyebrow">Obras y proyectos</span>
+      <h1>Reuniones y minutas de obra</h1>
+      <p>Registro formal de comités técnicos, participantes, agenda, acuerdos y cierre inmutable de actas por proyecto.</p>
+    </div>
+    <nav class="tabs" aria-label="Secciones de reuniones de obra">
+      <button type="button" [class.active]="tab() === 'listado'" (click)="tab.set('listado')">Minutas registradas</button>
+      <button *ngIf="puedeEscribir" type="button" [class.active]="tab() === 'formulario'" (click)="nuevaReunion()">
+        {{ editandoId() ? 'Editar minuta' : 'Nueva reunión' }}
+      </button>
+    </nav>
+  </header>
+
+  <section class="kpi-strip" aria-label="Indicadores de reuniones">
+    <div class="kpi-card">
+      <span class="kpi-label">Total minutas</span>
+      <strong class="kpi-value tabular-nums">{{ reuniones().length }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Programadas / En curso</span>
+      <strong class="kpi-value tabular-nums">{{ totalProgramadasAbiertas() }}</strong>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Actas cerradas</span>
+      <strong class="kpi-value tabular-nums">{{ totalCerradas() }}</strong>
+    </div>
+  </section>
+
+  <div *ngIf="error()" role="alert" class="alert alert-error">{{ error() }}</div>
+  <div *ngIf="mensaje()" role="status" class="alert alert-ok">{{ mensaje() }}</div>
+
+  <!-- FORMULARIO DE REGISTRO / EDICIÓN -->
+  <section *ngIf="tab() === 'formulario' && puedeEscribir" class="card">
+    <div class="card-head">
+      <h2>{{ editandoId() ? ('Editar minuta #' + editandoId()) : 'Registrar nueva reunión de obra' }}</h2>
+      <button type="button" class="btn-secondary" (click)="tab.set('listado')">Volver al listado</button>
+    </div>
+
+    <form (ngSubmit)="guardar()" class="form-grid">
+      <label>
+        Obra *
+        <select *ngIf="obras().length; else inputObraDirecto" name="fObra" required [(ngModel)]="form.id_obra" [disabled]="!!editandoId()">
+          <option [ngValue]="null">Seleccione una obra</option>
+          <option *ngFor="let o of obras()" [ngValue]="o.id_obra">{{ o.codigo }} · {{ o.nombre }}</option>
+        </select>
+        <ng-template #inputObraDirecto>
+          <input type="number" min="1" required name="fObraId" [(ngModel)]="form.id_obra" [disabled]="!!editandoId()" placeholder="ID de la obra">
+        </ng-template>
+      </label>
+
+      <label>
+        Tipo de reunión *
+        <select name="fTipo" required [(ngModel)]="form.tipo_reunion">
+          <option *ngFor="let t of tiposReunion()" [value]="t">{{ etiquetaTipo(t) }}</option>
+        </select>
+      </label>
+
+      <label>
+        Fecha *
+        <input type="date" name="fFecha" required [(ngModel)]="form.fecha_reunion">
+      </label>
+
+      <label>
+        Hora de inicio
+        <input type="time" name="fHora" [(ngModel)]="form.hora_inicio">
+      </label>
+
+      <label class="full">
+        Título / Asunto *
+        <input type="text" maxlength="200" required name="fTitulo" [(ngModel)]="form.titulo" placeholder="Ej. Comité semanal de avance estructural y seguridad">
+      </label>
+
+      <label>
+        Ubicación / Sala
+        <input type="text" maxlength="160" name="fUbicacion" [(ngModel)]="form.ubicacion" placeholder="Ej. Oficina técnica en obra">
+      </label>
+
+      <label *ngIf="!editandoId()">
+        Estado inicial
+        <select name="fEstadoIni" [(ngModel)]="form.estado">
+          <option value="PROGRAMADA">PROGRAMADA</option>
+          <option value="ABIERTA">ABIERTA</option>
+        </select>
+      </label>
+
+      <label class="full">
+        Participantes *
+        <textarea rows="2" required name="fParticipantes" [(ngModel)]="form.participantes" placeholder="Nombres y cargos de los asistentes al comité"></textarea>
+      </label>
+
+      <label class="full">
+        Agenda / Temas tratados
+        <textarea rows="2" name="fAgenda" [(ngModel)]="form.agenda" placeholder="Puntos del orden del día (opcional)"></textarea>
+      </label>
+
+      <label class="full">
+        Acuerdos y compromisos *
+        <textarea rows="3" required name="fAcuerdos" [(ngModel)]="form.acuerdos" placeholder="Detalle las decisiones tomadas, responsables y plazos acordados"></textarea>
+      </label>
+
+      <label class="full">
+        Observaciones adicionales
+        <textarea rows="2" name="fObs" [(ngModel)]="form.observaciones" placeholder="Notas complementarias o restricciones detectadas"></textarea>
+      </label>
+
+      <div class="full actions-row">
+        <button type="button" class="btn-secondary" (click)="tab.set('listado')">Cancelar</button>
+        <button type="submit" class="btn-primary" [disabled]="guardando()">
+          {{ guardando() ? 'Guardando...' : (editandoId() ? 'Guardar cambios' : 'Registrar minuta') }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- LISTADO Y FICHA DE DETALLE -->
+  <section *ngIf="tab() === 'listado'" class="grid-layout">
+    <article class="card">
+      <div class="card-head">
+        <h2>Historial de reuniones</h2>
+        <div class="filters">
+          <select *ngIf="obras().length" [(ngModel)]="filtroObra" (change)="buscar()" aria-label="Filtrar por obra">
+            <option [ngValue]="null">Todas las obras</option>
+            <option *ngFor="let o of obras()" [ngValue]="o.id_obra">{{ o.codigo }} · {{ o.nombre }}</option>
+          </select>
+
+          <select [(ngModel)]="filtroTipo" (change)="buscar()" aria-label="Filtrar por tipo">
+            <option value="">Todos los tipos</option>
+            <option *ngFor="let t of tiposReunion()" [value]="t">{{ etiquetaTipo(t) }}</option>
+          </select>
+
+          <select [(ngModel)]="filtroEstado" (change)="buscar()" aria-label="Filtrar por estado">
+            <option value="">Todos los estados</option>
+            <option *ngFor="let e of estados()" [value]="e">{{ e }}</option>
+          </select>
+
+          <input type="search" [(ngModel)]="filtroTexto" (keyup.enter)="buscar()" placeholder="Buscar código, asunto o acuerdo">
+          <button type="button" class="btn-secondary" (click)="buscar()">Filtrar</button>
+        </div>
+      </div>
+
+      <app-empty-state
+        *ngIf="!cargando() && !reuniones().length"
+        titulo="Sin reuniones registradas"
+        descripcion="No se encontraron minutas de obra para los filtros seleccionados.">
+      </app-empty-state>
+
+      <div *ngIf="reuniones().length" class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Código</th>
+              <th>Obra</th>
+              <th>Fecha</th>
+              <th>Asunto</th>
+              <th>Tipo</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let r of reuniones()">
+              <td class="tabular-nums">{{ r.codigo || ('#' + r.id_reunion) }}</td>
+              <td>{{ r.obra_nombre || ('Obra #' + r.id_obra) }}</td>
+              <td class="tabular-nums">{{ r.fecha_reunion }}<span *ngIf="r.hora_inicio" class="muted"> · {{ r.hora_inicio }}</span></td>
+              <td><strong>{{ r.titulo }}</strong></td>
+              <td>{{ etiquetaTipo(r.tipo_reunion) }}</td>
+              <td><app-status-badge [estado]="r.estado"></app-status-badge></td>
+              <td class="row-actions">
+                <button type="button" class="btn-secondary" (click)="verDetalle(r)">Ver acta</button>
+                <button
+                  *ngIf="puedeEscribir && r.estado !== 'CERRADA' && r.estado !== 'CANCELADA'"
+                  type="button"
+                  class="btn-secondary"
+                  (click)="prepararEdicion(r)">
+                  Editar
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+
+    <!-- DETALLE DE ACTA SELECCIONADA -->
+    <article *ngIf="seleccionada() as sel" class="card detail-card">
+      <div class="card-head">
+        <div>
+          <span class="eyebrow">{{ sel.codigo || ('Minuta #' + sel.id_reunion) }} · {{ etiquetaTipo(sel.tipo_reunion) }}</span>
+          <h3>{{ sel.titulo }}</h3>
+          <p class="muted">
+            Obra: <strong>{{ sel.obra_nombre || ('#' + sel.id_obra) }}</strong> ·
+            Fecha: {{ sel.fecha_reunion }}<span *ngIf="sel.hora_inicio"> ({{ sel.hora_inicio }})</span>
+            <span *ngIf="sel.ubicacion"> · Lugar: {{ sel.ubicacion }}</span>
+          </p>
+        </div>
+        <app-status-badge [estado]="sel.estado"></app-status-badge>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-block">
+          <h4>Participantes</h4>
+          <p>{{ sel.participantes }}</p>
+        </div>
+        <div class="detail-block" *ngIf="sel.agenda">
+          <h4>Agenda tratada</h4>
+          <p>{{ sel.agenda }}</p>
+        </div>
+        <div class="detail-block full">
+          <h4>Acuerdos y compromisos</h4>
+          <p>{{ sel.acuerdos }}</p>
+        </div>
+        <div class="detail-block full" *ngIf="sel.observaciones">
+          <h4>Observaciones</h4>
+          <p>{{ sel.observaciones }}</p>
+        </div>
+      </div>
+
+      <p class="meta-line muted">
+        Registrada por {{ sel.creador_nombre || ('Usuario #' + sel.id_usuario_registro) }}
+        <span *ngIf="sel.cerrador_nombre"> · Cerrada por {{ sel.cerrador_nombre }}</span>
+      </p>
+
+      <div *ngIf="puedeEscribir && (sel.estado === 'PROGRAMADA' || sel.estado === 'ABIERTA')" class="transition-panel">
+        <h4>Gestión de estado de la minuta</h4>
+        <div class="form-grid">
+          <label class="full">
+            Confirmar o complementar acuerdos finales
+            <textarea rows="2" [(ngModel)]="acuerdosCierre" name="acCierre"></textarea>
+          </label>
+          <label class="full">
+            Observación de estado (opcional)
+            <input type="text" [(ngModel)]="obsCambioEstado" name="obsEst" placeholder="Nota de cierre o motivo de cancelación">
+          </label>
+        </div>
+        <div class="actions-row">
+          <button *ngIf="sel.estado === 'PROGRAMADA'" type="button" class="btn-secondary" (click)="cambiarEstado('ABIERTA')">
+            Iniciar reunión (ABIERTA)
+          </button>
+          <button type="button" class="btn-primary" (click)="cambiarEstado('CERRADA')">
+            Cerrar acta definitiva
+          </button>
+          <button type="button" class="btn-danger" (click)="cambiarEstado('CANCELADA')">
+            Cancelar reunión
+          </button>
+        </div>
+      </div>
+    </article>
+  </section>
+</main>

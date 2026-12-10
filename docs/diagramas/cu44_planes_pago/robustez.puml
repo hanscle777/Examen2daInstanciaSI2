@@ -1,0 +1,45 @@
+@startuml
+title CU44 - Gestionar planes de cuotas y cobros (robustez)
+left to right direction
+skinparam shadowing false
+skinparam linetype ortho
+skinparam backgroundColor white
+skinparam actorStyle stickman
+actor "Administrador / Jefe de Obra" as a1
+actor "Cliente (consulta propia)" as a2
+boundary "Panel de planes y cartera" as b1
+boundary "Formulario de plan" as b2
+boundary "Cronograma de cuotas" as b3
+control "Consulta de planes" as c1
+control "Gestion de planes" as c2
+entity "Plan de pago" as e1
+entity "Cuota" as e2
+entity "Unidad inmobiliaria" as e3
+entity "Cliente CRM" as e4
+entity "Usuario" as e5
+entity "Bitacora" as e6
+a1 -- b1 : Consultar cartera
+a1 -- b2 : Crear plan
+a1 -- b3 : Ver / cobrar / anular
+a2 -- b1 : Consultar mis planes
+a2 -- b3 : Ver mi cronograma
+b1 -- c1 : listarPlanes(filtros)
+b1 -- c1 : obtenerResumen(filtros)
+b3 -- c1 : obtenerPlan(id)
+b2 -- c2 : crearPlan(datos)
+b3 -- c2 : registrarCobro(...)
+b3 -- c2 : anularPlan(id, motivo)
+c1 -- e1 : listar_planes()
+c1 -- e1 : obtener_plan_por_id()
+c1 -- e4 : obtener_id_cliente_por_usuario_empresa()
+c2 -- e3 : obtener_unidad_con_empresa()
+c2 -- e4 : obtener_cliente_con_empresa()
+c2 -- e1 : existe_plan_activo_unidad()
+c2 -- e1 : generar_codigo_plan()
+c2 -- e1 : crear_plan_con_cuotas()
+c2 -- e2 : generar_cronograma_cuotas()
+c2 -- e2 : registrar_cobro_cuota_transaccional()
+c2 -- e1 : anular_plan_transaccional()
+c2 -- e5 : validar_usuario_cobro()
+c2 -- e6 : registrar_bitacora()
+@enduml

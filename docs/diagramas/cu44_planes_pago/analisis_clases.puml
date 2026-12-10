@@ -1,0 +1,108 @@
+@startuml
+title CU44 - Clases de analisis (planes y cobros)
+left to right direction
+skinparam classAttributeIconSize 0
+hide empty members
+class "Administrador / Jefe de Obra" as a1 <<actor>> {
+}
+class "Cliente (consulta propia)" as a2 <<actor>> {
+}
+class "PanelPlanesPago" as k1 <<boundary>> {
+  +filtrar(filtros)
+  +verResumen()
+  +verCronograma(plan)
+}
+class "FormularioPlan" as k2 <<boundary>> {
+  -id_unidad
+  -id_cliente
+  -moneda
+  --
+  +crearPlan(datos)
+}
+class "CronogramaCuotas" as k3 <<boundary>> {
+  +abrirCobro(cuota)
+  +confirmarCobro(datos)
+  +anularPlan(plan, motivo)
+}
+class "PlanPagoConsultaControl" as k4 <<control>> {
+  +listarPlanes(token, filtros)
+  +obtenerPlan(id, token)
+  +obtenerResumen(token, filtros)
+}
+class "PlanPagoGestionControl" as k5 <<control>> {
+  +crearPlan(datos, token)
+  +registrarCobro(idPlan, idCuota, datos, token)
+  +anularPlan(idPlan, motivo, token)
+}
+class "PlanPagoUnidad" as k6 <<entity>> {
+  -id_plan_pago: int
+  -codigo: String
+  -moneda: String
+  -monto_total: Decimal
+  -cuota_inicial: Decimal
+  -monto_financiado: Decimal
+  -numero_cuotas: int
+  -frecuencia: String
+  -fecha_inicio: Date
+  -estado: String
+  -motivo_anulacion: String
+  --
+  +saldoPendiente(): Decimal
+  +estaEnMora(): boolean
+}
+class "CuotaUnidad" as k7 <<entity>> {
+  -id_cuota: int
+  -numero_cuota: int
+  -fecha_vencimiento: Date
+  -monto_programado: Decimal
+  -monto_pagado: Decimal
+  -estado: String
+  -metodo_pago: String
+  -fecha_ultimo_pago: DateTime
+  --
+  +saldo(): Decimal
+  +estadoEfectivo(fechaCorte): String
+}
+class "UnidadConstruccion" as k8 <<entity>> {
+  -id_unidad: int
+  -codigo: String
+  -nombre: String
+  -precio_venta: Decimal
+  -id_obra: int
+}
+class "ClienteCRM" as k9 <<entity>> {
+  -id_cliente: int
+  -nombre_completo: String
+  -ci: String
+  -email: String
+  -estado: String
+}
+class "Usuario" as k10 <<entity>> {
+  -id_usuario: int
+  -username: String
+  -nombre_completo: String
+}
+class "Bitacora" as k11 <<entity>> {
+  -id_bitacora: int
+  -modulo: String
+  -accion: String
+  -descripcion: String
+  -ip: String
+}
+a1 -- k1 : interactua
+a2 -- k3 : consulta
+k1 -- k4 : solicita
+k2 -- k5 : solicita
+k3 -- k4 : consulta
+k3 -- k5 : gestiona
+k4 -- k6 : utiliza
+k4 -- k9 : resuelve
+k5 -- k6 : crea
+k5 -- k7 : genera
+k5 -- k8 : valida
+k5 -- k9 : valida
+k5 -- k10 : resuelve
+k5 -- k11 : audita
+k6 -- k7 : 1 .. 1..*
+k6 -- k8 : 0..* .. 1
+@enduml

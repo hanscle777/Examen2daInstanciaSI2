@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.spec.json",
+  "files": [
+    "src/app/pages/reuniones-obra/reuniones-obra.spec.ts",
+    "src/app/pages/planes-pago/planes-pago.spec.ts"
+  ],
+  "include": [],
+  "exclude": []
+}
