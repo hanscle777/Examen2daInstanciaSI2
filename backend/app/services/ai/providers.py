@@ -51,21 +51,40 @@ class StructuredProvider:
 
 
 class DeepSeekProvider(StructuredProvider):
+    def _api_key(self) -> str | None:
+        return Config.DEEPSEEK_API_KEY
+
+    def _base_url(self) -> str:
+        return Config.DEEPSEEK_BASE_URL or ''
+
+    def _default_model(self) -> str:
+        return Config.DEEPSEEK_MODEL
+
+    def _chat_model(self) -> str:
+        return getattr(Config, 'DEEPSEEK_CHAT_MODEL', None) or self._default_model()
+
+    def _vision_model(self) -> str:
+        return getattr(Config, 'DEEPSEEK_VISION_MODEL', None) or 'deepseek-flash'
+
     def _endpoint(self) -> str:
-        if not Config.DEEPSEEK_API_KEY:
+        if not self._api_key():
             raise ProviderError('Falta configurar el proveedor de IA.', 503)
-        endpoint = (Config.DEEPSEEK_BASE_URL or '').rstrip('/') + '/chat/completions'
+        endpoint = self._base_url().rstrip('/') + '/chat/completions'
         if not endpoint.startswith('https://'):
             raise ProviderError('El endpoint del proveedor debe usar HTTPS.', 503)
         return endpoint
 
+    def _normalize_payload(self, payload: dict) -> dict:
+        return payload
+
     def _post_payload(self, payload: dict) -> str:
         endpoint = self._endpoint()
+        payload = self._normalize_payload(payload)
         try:
             response = requests.post(
                 endpoint,
                 headers={
-                    'Authorization': 'Bearer ' + Config.DEEPSEEK_API_KEY,
+                    'Authorization': 'Bearer ' + self._api_key(),
                     'Content-Type': 'application/json',
                 },
                 json=payload,
@@ -86,7 +105,7 @@ class DeepSeekProvider(StructuredProvider):
 
     def complete(self, system, prompt, context=None):
         payload = {
-            'model': Config.DEEPSEEK_MODEL,
+            'model': self._default_model(),
             'messages': [
                 {
                     'role': 'system',
@@ -130,7 +149,7 @@ class DeepSeekProvider(StructuredProvider):
             raise ProviderError('No se proporcionaron mensajes para la consulta.', 400)
 
         payload = {
-            'model': model or getattr(Config, 'DEEPSEEK_CHAT_MODEL', None) or Config.DEEPSEEK_MODEL,
+            'model': model or self._chat_model(),
             'messages': formatted_messages,
             'temperature': temperature,
             'max_tokens': max_tokens,
@@ -173,7 +192,7 @@ class DeepSeekProvider(StructuredProvider):
             raise ProviderError('No se proporcionaron mensajes para la consulta.', 400)
 
         payload = {
-            'model': model or getattr(Config, 'DEEPSEEK_CHAT_MODEL', None) or Config.DEEPSEEK_MODEL,
+            'model': model or self._chat_model(),
             'messages': formatted_messages,
             'temperature': temperature,
             'max_tokens': max_tokens,
@@ -183,11 +202,12 @@ class DeepSeekProvider(StructuredProvider):
             payload['tool_choice'] = tool_choice
 
         endpoint = self._endpoint()
+        payload = self._normalize_payload(payload)
         try:
             response = requests.post(
                 endpoint,
                 headers={
-                    'Authorization': 'Bearer ' + Config.DEEPSEEK_API_KEY,
+                    'Authorization': 'Bearer ' + self._api_key(),
                     'Content-Type': 'application/json',
                 },
                 json=payload,
@@ -274,7 +294,7 @@ class DeepSeekProvider(StructuredProvider):
             ensure_ascii=False,
             default=str,
         )
-        vision_model = model or getattr(Config, 'DEEPSEEK_VISION_MODEL', None) or 'deepseek-flash'
+        vision_model = model or self._vision_model()
         payload = {
             'model': vision_model,
             'messages': [
@@ -303,6 +323,32 @@ class DeepSeekProvider(StructuredProvider):
         return _parse_json_dict(raw) if json_mode else raw
 
 
+class SubQProvider(DeepSeekProvider):
+    """Adaptador OpenAI-compatible para SubQ AI (https://api.subq.ai/v1)."""
+
+    def _api_key(self) -> str | None:
+        return getattr(Config, 'SUBQ_API_KEY', None)
+
+    def _base_url(self) -> str:
+        return getattr(Config, 'SUBQ_BASE_URL', None) or 'https://api.subq.ai/v1'
+
+    def _default_model(self) -> str:
+        return getattr(Config, 'SUBQ_MODEL', None) or 'subq-savant-latest'
+
+    def _chat_model(self) -> str:
+        return getattr(Config, 'SUBQ_CHAT_MODEL', None) or self._default_model()
+
+    def _vision_model(self) -> str:
+        return getattr(Config, 'SUBQ_VISION_MODEL', None) or self._default_model()
+
+    def _normalize_payload(self, payload: dict) -> dict:
+        # Los modelos razonadores SubQ Savant requieren temperature=1 (u omitido).
+        normalized = dict(payload)
+        if 'temperature' in normalized and normalized['temperature'] != 1:
+            normalized['temperature'] = 1
+        return normalized
+
+
 class GeminiAdapter(StructuredProvider):
     def complete(self, system, prompt, context=None):
         try:
@@ -312,11 +358,16 @@ class GeminiAdapter(StructuredProvider):
 
 
 def get_deepseek_provider() -> DeepSeekProvider:
+    provider_name = (getattr(Config, 'AI_PROVIDER', None) or 'deepseek').lower().strip()
+    if provider_name == 'subq':
+        return SubQProvider()
     return DeepSeekProvider()
 
 
 def get_provider():
     provider_name = (getattr(Config, 'AI_PROVIDER', None) or 'deepseek').lower().strip()
+    if provider_name == 'subq':
+        return SubQProvider()
     if provider_name == 'gemini':
         return GeminiAdapter()
     return DeepSeekProvider()

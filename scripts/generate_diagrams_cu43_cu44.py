@@ -12,6 +12,7 @@ Los nombres de funciones de repositorio provienen del codigo real del backend.
 """
 import os
 import xml.etree.ElementTree as ET
+from urllib.parse import quote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "docs", "diagramas")
@@ -24,12 +25,20 @@ CU44 = os.path.join(OUT, "cu44_planes_pago")
 S_ACTOR = ("shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;"
            "fillColor=none;fontSize=14;verticalLabelPosition=bottom;"
            "verticalAlign=top;")
-S_BOUND = ("ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;"
-           "fillColor=#e7f8fa;fontSize=13;")
-S_CTRL = ("ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;"
-          "fillColor=#fef3c7;fontSize=13;")
-S_ENT = ("ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;"
-         "fillColor=#d1fae5;fontSize=13;")
+S_BOUND = ("shape=umlBoundary;fillColor=#C4E7E9;strokeColor=#345C72;"
+           "strokeWidth=1.5;whiteSpace=wrap;html=1;")
+S_CTRL = ("shape=umlControl;fillColor=#F8DDA4;strokeColor=#345C72;"
+          "strokeWidth=1.5;whiteSpace=wrap;html=1;")
+S_ENT = ("shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;"
+         "strokeWidth=1.5;whiteSpace=wrap;html=1;")
+S_TEXT = ("text;html=1;align=center;verticalAlign=top;fontSize=14;"
+          "fontFamily=Arial;whiteSpace=wrap;spacing=8;")
+S_COMM_BOUND = ("ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;"
+                "strokeWidth=3;fillColor=#e7f8fa;fontSize=13;")
+S_COMM_CTRL = ("ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;"
+               "strokeWidth=3;fillColor=#fef3c7;fontSize=13;")
+S_COMM_ENT = ("ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;"
+              "strokeWidth=3;fillColor=#d1fae5;fontSize=13;")
 S_CLASS_B = ("rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;"
              "strokeColor=#82b366;align=left;verticalAlign=top;fontSize=12;")
 S_CLASS_C = ("rounded=0;whiteSpace=wrap;html=1;fillColor=#ffe6cc;"
@@ -71,13 +80,42 @@ def write_drawio(path, diagram_id, name, nodes, edges, max_x, max_y):
     ET.SubElement(root, "mxCell", {"id": "0"})
     ET.SubElement(root, "mxCell", {"id": "1", "parent": "0"})
     for n in nodes:
-        cell = ET.SubElement(root, "mxCell", {
-            "id": n["id"], "value": _esc(n["label"]), "style": n["style"],
-            "vertex": "1", "parent": "1"})
-        ET.SubElement(cell, "mxGeometry", {
-            "x": str(n["x"]), "y": str(n["y"]),
-            "width": str(n["w"]), "height": str(n["h"]),
-            "as": "geometry"})
+        kind = n.get("kind")
+        if kind == "title":
+            cell = ET.SubElement(root, "mxCell", {
+                "id": n["id"], "value": _esc(n["label"]), "style": n["style"],
+                "vertex": "1", "parent": "1"})
+            ET.SubElement(cell, "mxGeometry", {
+                "x": str(n["x"]), "y": str(n["y"]),
+                "width": str(n["w"]), "height": str(n["h"]),
+                "as": "geometry"})
+        elif kind == "symbol":
+            cell = ET.SubElement(root, "mxCell", {
+                "id": n["id"], "value": "", "style": n["style"],
+                "vertex": "1", "parent": "1"})
+            ET.SubElement(cell, "mxGeometry", {
+                "x": str(n["x"]), "y": str(n["y"]),
+                "width": str(n["w"]), "height": str(n["h"]),
+                "as": "geometry"})
+            label_w = n.get("label_w", max(n["w"] + 120, 220))
+            label_x = n["x"] - (label_w - n["w"]) // 2
+            label_x = max(label_x, 10)
+            label_y = n["y"] + n["h"] + 10
+            label = ET.SubElement(root, "mxCell", {
+                "id": n["id"] + "_label", "value": _esc(n["label"]),
+                "style": S_TEXT, "vertex": "1", "parent": "1"})
+            ET.SubElement(label, "mxGeometry", {
+                "x": str(label_x), "y": str(label_y),
+                "width": str(label_w), "height": "55",
+                "as": "geometry"})
+        else:
+            cell = ET.SubElement(root, "mxCell", {
+                "id": n["id"], "value": _esc(n["label"]), "style": n["style"],
+                "vertex": "1", "parent": "1"})
+            ET.SubElement(cell, "mxGeometry", {
+                "x": str(n["x"]), "y": str(n["y"]),
+                "width": str(n["w"]), "height": str(n["h"]),
+                "as": "geometry"})
     for e in edges:
         cell = ET.SubElement(root, "mxCell", {
             "id": e["id"], "value": _esc(e.get("label", "")),
@@ -89,6 +127,10 @@ def write_drawio(path, diagram_id, name, nodes, edges, max_x, max_y):
         fh.write("<?xml version='1.0' encoding='utf-8'?>\n")
         fh.write(ET.tostring(mxfile, encoding="unicode"))
         fh.write("\n")
+    encoded_path = os.path.splitext(path)[0] + "_encoded.txt"
+    encoded_model = ET.tostring(model, encoding="unicode")
+    with open(encoded_path, "w", encoding="utf-8") as fh:
+        fh.write(quote(encoded_model, safe=""))
 
 
 def write_text(path, text):
@@ -137,26 +179,28 @@ def write_docs(key, folder):
 # ============================================================================
 def cu43_robustez():
     nodes = [
+        {"id": "title", "label": "CU43 - Gestionar reuniones y minutas de obra | Robustez ICONIX",
+         "style": S_TITLE, "kind": "title", "x": 30, "y": 20, "w": 1050, "h": 65},
         {"id": "a1", "label": "Jefe de Obra / Supervisor", "style": S_ACTOR,
-         "x": 30, "y": 380, "w": 110, "h": 100},
+         "kind": "symbol", "x": 70, "y": 430, "w": 65, "h": 103, "label_w": 260},
         {"id": "b1", "label": "Bandeja de reuniones", "style": S_BOUND,
-         "x": 300, "y": 160, "w": 150, "h": 110},
+         "kind": "symbol", "x": 390, "y": 180, "w": 70, "h": 70, "label_w": 300},
         {"id": "b2", "label": "Formulario de reunion", "style": S_BOUND,
-         "x": 300, "y": 380, "w": 150, "h": 110},
+         "kind": "symbol", "x": 390, "y": 390, "w": 70, "h": 70, "label_w": 300},
         {"id": "b3", "label": "Detalle de minuta", "style": S_BOUND,
-         "x": 300, "y": 600, "w": 150, "h": 110},
+         "kind": "symbol", "x": 390, "y": 600, "w": 70, "h": 70, "label_w": 300},
         {"id": "c1", "label": "Consulta de reuniones", "style": S_CTRL,
-         "x": 620, "y": 190, "w": 160, "h": 110},
+         "kind": "symbol", "x": 730, "y": 180, "w": 70, "h": 70, "label_w": 300},
         {"id": "c2", "label": "Gestion de reuniones", "style": S_CTRL,
-         "x": 620, "y": 500, "w": 160, "h": 110},
+         "kind": "symbol", "x": 730, "y": 500, "w": 70, "h": 70, "label_w": 300},
         {"id": "e1", "label": "Reunion de obra", "style": S_ENT,
-         "x": 960, "y": 130, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 130, "w": 70, "h": 70, "label_w": 300},
         {"id": "e2", "label": "Obra", "style": S_ENT,
-         "x": 960, "y": 310, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 310, "w": 70, "h": 70, "label_w": 300},
         {"id": "e3", "label": "Usuario", "style": S_ENT,
-         "x": 960, "y": 490, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 490, "w": 70, "h": 70, "label_w": 300},
         {"id": "e4", "label": "Bitacora", "style": S_ENT,
-         "x": 960, "y": 670, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 670, "w": 70, "h": 70, "label_w": 300},
     ]
     links = [
         ("l1", "Filtrar reuniones", "a1", "b1"),
@@ -462,11 +506,11 @@ def _comm_drawio(path, diagram_id, name, objects, links, positions):
     nodes = []
     for oid, label, kind in objects:
         px, py = positions[oid]
-        style = S_ACTOR if kind == "actor" else S_BOUND
+        style = S_ACTOR if kind == "actor" else S_COMM_BOUND
         if kind == "control":
-            style = S_CTRL
+            style = S_COMM_CTRL
         elif kind == "entity":
-            style = S_ENT
+            style = S_COMM_ENT
         nodes.append({"id": oid, "label": label, "style": style,
                       "x": px, "y": py, "w": 150, "h": 100})
     from collections import defaultdict
@@ -543,32 +587,34 @@ def cu43_comunicacion():
 # ============================================================================
 def cu44_robustez():
     nodes = [
+        {"id": "title", "label": "CU44 - Gestionar planes de cuotas y cobros | Robustez ICONIX",
+         "style": S_TITLE, "kind": "title", "x": 30, "y": 20, "w": 1050, "h": 65},
         {"id": "a1", "label": "Administrador / Jefe de Obra", "style": S_ACTOR,
-         "x": 20, "y": 300, "w": 120, "h": 100},
+         "kind": "symbol", "x": 70, "y": 300, "w": 65, "h": 103, "label_w": 260},
         {"id": "a2", "label": "Cliente (consulta propia)", "style": S_ACTOR,
-         "x": 20, "y": 720, "w": 120, "h": 100},
+         "kind": "symbol", "x": 70, "y": 720, "w": 65, "h": 103, "label_w": 260},
         {"id": "b1", "label": "Panel de planes y cartera", "style": S_BOUND,
-         "x": 300, "y": 150, "w": 160, "h": 120},
+         "kind": "symbol", "x": 390, "y": 150, "w": 70, "h": 70, "label_w": 300},
         {"id": "b2", "label": "Formulario de plan", "style": S_BOUND,
-         "x": 300, "y": 400, "w": 160, "h": 120},
+         "kind": "symbol", "x": 390, "y": 400, "w": 70, "h": 70, "label_w": 300},
         {"id": "b3", "label": "Cronograma de cuotas", "style": S_BOUND,
-         "x": 300, "y": 650, "w": 160, "h": 120},
+         "kind": "symbol", "x": 390, "y": 650, "w": 70, "h": 70, "label_w": 300},
         {"id": "c1", "label": "Consulta de planes", "style": S_CTRL,
-         "x": 640, "y": 220, "w": 160, "h": 120},
+         "kind": "symbol", "x": 730, "y": 220, "w": 70, "h": 70, "label_w": 300},
         {"id": "c2", "label": "Gestion de planes", "style": S_CTRL,
-         "x": 640, "y": 600, "w": 160, "h": 120},
+         "kind": "symbol", "x": 730, "y": 600, "w": 70, "h": 70, "label_w": 300},
         {"id": "e1", "label": "Plan de pago", "style": S_ENT,
-         "x": 980, "y": 90, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 90, "w": 70, "h": 70, "label_w": 300},
         {"id": "e2", "label": "Cuota", "style": S_ENT,
-         "x": 980, "y": 260, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 260, "w": 70, "h": 70, "label_w": 300},
         {"id": "e3", "label": "Unidad inmobiliaria", "style": S_ENT,
-         "x": 980, "y": 430, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 430, "w": 70, "h": 70, "label_w": 300},
         {"id": "e4", "label": "Cliente CRM", "style": S_ENT,
-         "x": 980, "y": 600, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 600, "w": 70, "h": 70, "label_w": 300},
         {"id": "e5", "label": "Usuario", "style": S_ENT,
-         "x": 980, "y": 770, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1040, "y": 770, "w": 70, "h": 70, "label_w": 180},
         {"id": "e6", "label": "Bitacora", "style": S_ENT,
-         "x": 1240, "y": 770, "w": 140, "h": 100},
+         "kind": "symbol", "x": 1240, "y": 770, "w": 70, "h": 70, "label_w": 180},
     ]
     links = [
         ("l1", "Consultar cartera", "a1", "b1"),

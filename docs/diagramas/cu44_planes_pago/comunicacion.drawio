@@ -11,37 +11,37 @@
         <mxCell id="a2" value="Cliente (consulta propia)" style="shape=umlActor;whiteSpace=wrap;html=1;strokeColor=#167d91;fillColor=none;fontSize=14;verticalLabelPosition=bottom;verticalAlign=top;" vertex="1" parent="1">
           <mxGeometry x="40" y="760" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="b1" value="Panel de planes y cartera" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="b1" value="Panel de planes y cartera" style="shape=umlBoundary;fillColor=#C4E7E9;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="300" y="130" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="b2" value="Formulario de plan" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="b2" value="Formulario de plan" style="shape=umlBoundary;fillColor=#C4E7E9;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="300" y="430" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="b3" value="Cronograma de cuotas" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#167d91;strokeWidth=3;fillColor=#e7f8fa;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="b3" value="Cronograma de cuotas" style="shape=umlBoundary;fillColor=#C4E7E9;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="300" y="730" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="c1" value="Consulta de planes" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;fillColor=#fef3c7;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="c1" value="Consulta de planes" style="shape=umlControl;fillColor=#F8DDA4;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="620" y="180" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="c2" value="Gestion de planes" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#b45309;strokeWidth=3;fillColor=#fef3c7;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="c2" value="Gestion de planes" style="shape=umlControl;fillColor=#F8DDA4;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="620" y="620" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="e1" value="Plan de pago" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="e1" value="Plan de pago" style="shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="960" y="80" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="e2" value="Cuota" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="e2" value="Cuota" style="shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="960" y="290" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="e3" value="Unidad inmobiliaria" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="e3" value="Unidad inmobiliaria" style="shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="960" y="500" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="e4" value="Cliente CRM" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="e4" value="Cliente CRM" style="shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="960" y="710" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="e5" value="Usuario" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="e5" value="Usuario" style="shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1230" y="710" width="150" height="100" as="geometry" />
         </mxCell>
-        <mxCell id="e6" value="Bitacora" style="ellipse;whiteSpace=wrap;html=1;strokeColor=#047857;strokeWidth=3;fillColor=#d1fae5;fontSize=13;" vertex="1" parent="1">
+        <mxCell id="e6" value="Bitacora" style="shape=umlEntity;fillColor=#D6E8D5;strokeColor=#345C72;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1">
           <mxGeometry x="1230" y="900" width="150" height="100" as="geometry" />
         </mxCell>
         <mxCell id="c_1" value="1: verResumen/filtrar" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;strokeColor=#334155;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="a1" target="b1">

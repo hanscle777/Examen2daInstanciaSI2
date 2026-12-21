@@ -24,7 +24,7 @@ def _dec(valor) -> Decimal:
 
 _SELECT_PLAN = f"""
     SELECT p.id_plan_pago, p.id_empresa, p.id_unidad,
-           u.codigo AS unidad_codigo, u.codigo AS unidad_nombre,
+           u.codigo AS unidad_codigo, COALESCE(NULLIF(u.tipo_unidad, ''), u.codigo) AS unidad_nombre,
            e.id_obra, o.codigo AS obra_codigo, o.nombre AS obra_nombre,
            p.id_cliente,
            per.nombre_completo AS cliente_nombre, per.ci AS cliente_ci, c.email AS cliente_email,
@@ -104,7 +104,7 @@ def obtener_unidad_con_empresa(id_unidad: int) -> dict | None:
     try:
         row = db.execute_query(
             f"""
-            SELECT u.id_unidad, u.codigo, u.nombre, e.id_obra, o.codigo, o.nombre, o.id_empresa
+            SELECT u.id_unidad, u.codigo, COALESCE(NULLIF(u.tipo_unidad, ''), u.codigo), e.id_obra, o.codigo, o.nombre, o.id_empresa
             FROM {Config.SCHEMA}.t_unidad_construccion u
             JOIN {Config.SCHEMA}.t_estructura_obra e ON e.id_estructura = u.id_estructura
             JOIN {Config.SCHEMA}.t_obra o ON o.id_obra = e.id_obra

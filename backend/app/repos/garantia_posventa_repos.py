@@ -17,7 +17,7 @@ def obtener_unidad_con_empresa(id_unidad: int):
     try:
         row = db.execute_query(
             f"""
-            SELECT u.id_unidad, u.codigo, u.nombre, e.id_obra, o.nombre AS obra_nombre, o.id_empresa
+            SELECT u.id_unidad, u.codigo, COALESCE(NULLIF(u.tipo_unidad, ''), u.codigo) AS unidad_nombre, e.id_obra, o.nombre AS obra_nombre, o.id_empresa
             FROM {Config.SCHEMA}.t_unidad_construccion u
             JOIN {Config.SCHEMA}.t_estructura_obra e ON e.id_estructura = u.id_estructura
             JOIN {Config.SCHEMA}.t_obra o ON o.id_obra = e.id_obra
@@ -134,7 +134,7 @@ def obtener_garantia_por_id(id_garantia: int, id_empresa: int | None = None):
     try:
         row = db.execute_query(
             f"""
-            SELECT g.id_garantia, g.id_empresa, g.id_unidad, u.codigo, u.nombre,
+            SELECT g.id_garantia, g.id_empresa, g.id_unidad, u.codigo, COALESCE(NULLIF(u.tipo_unidad, ''), u.codigo),
                    o.id_obra, o.nombre, g.codigo, g.tipo_garantia, g.descripcion,
                    g.fecha_inicio, g.fecha_fin, g.observaciones, g.id_usuario_registro, g.creado_en
             FROM {Config.SCHEMA}.t_garantia_inmobiliaria g
@@ -159,7 +159,7 @@ def listar_garantias(id_empresa: int | None = None, id_unidad: int | None = None
     try:
         rows = db.execute_query(
             f"""
-            SELECT g.id_garantia, g.id_empresa, g.id_unidad, u.codigo, u.nombre,
+            SELECT g.id_garantia, g.id_empresa, g.id_unidad, u.codigo, COALESCE(NULLIF(u.tipo_unidad, ''), u.codigo),
                    o.id_obra, o.nombre, g.codigo, g.tipo_garantia, g.descripcion,
                    g.fecha_inicio, g.fecha_fin, g.observaciones, g.id_usuario_registro, g.creado_en
             FROM {Config.SCHEMA}.t_garantia_inmobiliaria g
@@ -348,7 +348,7 @@ def actualizar_estado(id_solicitud_posventa: int, nuevo_estado: str):
 
 _SOLICITUD_SELECT = f"""
     SELECT s.id_solicitud_posventa, s.id_empresa, s.id_unidad,
-           u.codigo, u.nombre, o.id_obra, o.nombre,
+           u.codigo, COALESCE(NULLIF(u.tipo_unidad, ''), u.codigo), o.id_obra, o.nombre,
            s.id_cliente, COALESCE(NULLIF(pc.nombre_completo, ''), 'Cliente #' || s.id_cliente),
            s.id_garantia, g.codigo, g.tipo_garantia,
            s.titulo, s.descripcion, s.categoria, s.estado,

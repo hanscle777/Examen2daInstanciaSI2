@@ -14,6 +14,12 @@ Fecha: 2026-12-10. Fuente: `scripts/generate_diagrams_cu43_cu44.py`.
 `messages.csv`: 18 mensajes de comunicación.
 
 ## Comprobaciones ejecutadas
+7. `robustez.drawio`: regenerado con símbolos BCE UML editables
+   (`umlActor`, `umlBoundary`, `umlControl`, `umlEntity`) y nombres separados.
+   El validador encontró **21 vértices editables y 19 enlaces válidos**;
+   `check_box_collisions.py` reportó **0 solapamientos**.
+8. `robustez_encoded.txt`: generado como `mxGraphModel` URL-encoded para pegado
+   o importación directa en diagrams.net.
 1. `validate_drawio.py` sobre los cuatro `.drawio`: **PASS** en
    estructura XML y referencias fuente/destino; sin ids duplicados.
 2. `check_box_collisions.py` sobre los cuatro `.drawio`:
